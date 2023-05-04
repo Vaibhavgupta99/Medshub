@@ -63,6 +63,73 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
         
         </div>
       </div>
+      <div class="row advanced_search">
+        <div class="col-lg-2 col-4">
+          <p>Quality:</p>
+          <select class="form-select" name="quality">
+            <option value="All" selected>All</option>
+          <?php
+            $quality = ['480p', '720p', '1080p', '4k'];
+            for ($i=0; $i < sizeof($quality) ; $i++) { 
+              echo '<option value="'.$quality[$i].'">'.$quality[$i].'</option>';
+            }
+            ?>
+          </select>
+        </div>
+        <div class="col-lg-2 col-4">
+        <p>Genre:</p>
+          <select class="form-select" name="genre">
+          <option value="All" selected>All</option>
+            <?php
+            $genre = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Horror', 'Biography', 'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Music', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War', 'Western'];
+            sort($genre);
+            for ($i=0; $i < sizeof($genre) ; $i++) { 
+              echo '<option value="'.$genre[$i].'">'.$genre[$i].'</option>';
+            }
+            ?>
+          </select>
+        </div>
+        <div class="col-lg-2 col-4">        
+          <p>Rating:</p>
+          <select class="form-select" name="rating">
+          <option value="All" selected>All</option>
+            <?php
+            for ($i=9; $i >= 1; $i--) { 
+              echo '<option value="'.$i.'">'.$i.'+</option>';
+            }
+            ?>
+          </select>
+        </div>
+        <div class="col-lg-2 col-4">
+        <p>Year:</p>
+        <select class="form-select" name="year"> 
+        <option value="All" selected>All</option>                      
+                <?php
+              for ($i=date("Y"); $i >= 1991; $i--) { 
+                echo '<option value="'.$i.'">'.$i.'</option>';
+              }
+                ?>
+                </select>
+        </div>
+        <div class="col-lg-2 col-4">
+        <p>Language:</p>
+        <select class="form-select" name="year">  
+        <option value="All" selected>All</option>
+
+                <?php
+                $language = ['English', 'Hindi', 'South', 'Chinese', 'Korean', 'japanese', 'Other'];
+              for ($i=0; $i < sizeof($language); $i++) { 
+                echo '<option value="'.$language[$i].'">'.$language[$i].'</option>';
+              }
+                ?>
+                </select>
+        </div>
+        <div class="col-lg-2 col-4">
+          <div class="btn btn-danger btn_advanced_search">
+            <p>Search</p>
+          </div>
+        </div>
+      </div>
     </div>
 </section>
 

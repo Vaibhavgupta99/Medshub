@@ -1,43 +1,43 @@
 <?php
 session_start();
 
-// //connect server and create database u577668149_movie_db
-// $conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992');
-// $sql = 'CREATE DATABASE IF NOT EXISTS u577668149_movie_db';
-// mysqli_query($conn, $sql);
+//connect server and create database u577668149_movie_db
+$conn = mysqli_connect('localhost', 'root', '');
+$sql = 'CREATE DATABASE IF NOT EXISTS u577668149_movie_db';
+mysqli_query($conn, $sql);
 
 // create table movie_usertb
-$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
-// $sql = 'CREATE TABLE `u577668149_movie_db`.`movie_usertb` ( `id` INT(11) NOT NULL AUTO_INCREMENT , `name` VARCHAR(25) NOT NULL , `email` VARCHAR(25) NOT NULL , `phone` VARCHAR(15) NOT NULL , `pass` VARCHAR(255) NOT NULL , `status` INT(1) NOT NULL , `date` VARCHAR(25) NOT NULL , `upload_count` INT(4) NOT NULL , PRIMARY KEY (`id`), UNIQUE (`email`))';
-// mysqli_query($conn, $sql);
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
+$sql = 'CREATE TABLE `u577668149_movie_db`.`movie_usertb` ( `id` INT(11) NOT NULL AUTO_INCREMENT , `name` VARCHAR(25) NOT NULL , `email` VARCHAR(25) NOT NULL , `phone` VARCHAR(15) NOT NULL , `pass` VARCHAR(255) NOT NULL , `status` INT(1) NOT NULL , `date` VARCHAR(25) NOT NULL , `upload_count` INT(4) NOT NULL , PRIMARY KEY (`id`), UNIQUE (`email`))';
+mysqli_query($conn, $sql);
 
-// // create table movie_details
-// $sql = 'CREATE TABLE `u577668149_movie_db`.`movie_detailtb` ( `id` INT(11) NOT NULL AUTO_INCREMENT , `movie_name` VARCHAR(255) , `movie_language` VARCHAR(100) , `movie_year` INT(4) , `movie_rating` VARCHAR(4) , `movie_genre` VARCHAR(255) , `movie_cast` VARCHAR(255) , `movie_state` VARCHAR(15) , `upload_id` INT(4) , `upload_dateTime` VARCHAR(25), PRIMARY KEY (`id`) )';
-// mysqli_query($conn, $sql);
+// create table movie_details
+$sql = 'CREATE TABLE `u577668149_movie_db`.`movie_detailtb` ( `id` INT(11) NOT NULL AUTO_INCREMENT , `movie_name` VARCHAR(255) , `movie_language` VARCHAR(100) , `movie_year` INT(4) , `movie_rating` VARCHAR(4) , `movie_genre` VARCHAR(255) , `movie_cast` VARCHAR(255) , `movie_state` VARCHAR(15) , `upload_id` INT(4) , `upload_dateTime` VARCHAR(25), PRIMARY KEY (`id`) )';
+mysqli_query($conn, $sql);
 
-// // create table movie_link
-// $sql = 'CREATE TABLE `u577668149_movie_db`.`movie_linktb` ( `id` INT(11) NOT NULL AUTO_INCREMENT , `movie_link` VARCHAR(1500), PRIMARY KEY (`id`) )';
-// mysqli_query($conn, $sql);
+// create table movie_link
+$sql = 'CREATE TABLE `u577668149_movie_db`.`movie_linktb` ( `id` INT(11) NOT NULL AUTO_INCREMENT , `movie_link` VARCHAR(1500), PRIMARY KEY (`id`) )';
+mysqli_query($conn, $sql);
 
-// // alter table movie_details
-// $sql = 'ALTER TABLE `movie_detailtb` ADD `movie_poster` VARCHAR(255) AFTER `movie_name`;';
-// mysqli_query($conn, $sql);
+// alter table movie_details
+$sql = 'ALTER TABLE `movie_detailtb` ADD `movie_poster` VARCHAR(255) AFTER `movie_name`;';
+mysqli_query($conn, $sql);
 
-// // alter link table
-// $sql = 'ALTER TABLE `movie_linktb` ADD `movielink480` VARCHAR(255) AFTER `movie_link`, ADD `movielink720` VARCHAR(255) AFTER `movielink480`, ADD `movielink1080` VARCHAR(255) AFTER `movielink720`;';
-// mysqli_query($conn, $sql);
+// alter link table
+$sql = 'ALTER TABLE `movie_linktb` ADD `movielink480` VARCHAR(255) AFTER `movie_link`, ADD `movielink720` VARCHAR(255) AFTER `movielink480`, ADD `movielink1080` VARCHAR(255) AFTER `movielink720`;';
+mysqli_query($conn, $sql);
 
-// //like table
-// $sql = 'CREATE TABLE `u577668149_movie_db`.`movie_like` ( `user_id` INT(4) NOT NULL , `post_id` INT(11) NOT NULL , `like_status` INT(1) NOT NULL) ENGINE = MyISAM;';
-// mysqli_query($conn, $sql);
+//like table
+$sql = 'CREATE TABLE `u577668149_movie_db`.`movie_like` ( `user_id` INT(4) NOT NULL , `post_id` INT(11) NOT NULL , `like_status` INT(1) NOT NULL) ENGINE = MyISAM;';
+mysqli_query($conn, $sql);
 
-// // last login date time
-// $sql = 'ALTER TABLE `movie_usertb` ADD `last_login_date` VARCHAR(25) NOT NULL AFTER `upload_count`;';
-// mysqli_query($conn, $sql);
+// last login date time
+$sql = 'ALTER TABLE `movie_usertb` ADD `last_login_date` VARCHAR(25) NOT NULL AFTER `upload_count`;';
+mysqli_query($conn, $sql);
 
-// // last logout date time
-// $sql = 'ALTER TABLE `movie_usertb` ADD `last_logout_date` VARCHAR(25) NOT NULL AFTER `last_login_date`;';
-// mysqli_query($conn, $sql);
+// last logout date time
+$sql = 'ALTER TABLE `movie_usertb` ADD `last_logout_date` VARCHAR(25) NOT NULL AFTER `last_login_date`;';
+mysqli_query($conn, $sql);
 
 
 // insert multidata

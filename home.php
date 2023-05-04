@@ -35,7 +35,7 @@ echo '<hr>';
  unset($_SESSION['search_result']);
 ?>
             <?php
-$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 
 if (isset($_GET['page']) || isset($_SESSION['page'])) {
     if(isset($_GET['page'])){
@@ -117,7 +117,7 @@ while ($row = mysqli_fetch_assoc($result)) {
        <!-- <a onclick="return confirm('.$message.')" target="_blank" href="download.php?id='.$row['id'].'">
         <div class="btn btn-primary">Download</div>
         </a> -->
-        <a  href="index.php?id='.$row['id'].'&page='.($_GET['page']?$_GET['page']:1).'">
+        <a  href="index.php?id='.$row['id'].'&page='.(isset($_GET['page'])?$_GET['page']:1).'">
         <div class="btn btn-primary">Download</div>
         </a>
      </div>

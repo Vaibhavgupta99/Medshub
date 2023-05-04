@@ -27,8 +27,7 @@
     <link rel="stylesheet" href="./assets/css/all.min.css">
     <link rel="stylesheet" href="./assets/css/style.css">    
     <title>Moviertx</title> 
-    <link rel="shortcut icon" href="./assets/images/movie_light_logo.png" type="image/x-icon">
-    <base href="https://moviertx.com/">
+    <link rel="shortcut icon" href="./assets/images/movie_light_logo.png" type="image/x-icon">    
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6184738737545167"
      crossorigin="anonymous"></script>
 </head>
