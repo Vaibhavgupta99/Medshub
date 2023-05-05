@@ -306,6 +306,29 @@ $state = $_POST['state'];
     $_SESSION['search_result'] = $row;
     $_SESSION['page'] = $_GET['page'];
     /* var_dump($row); */
+}elseif (isset($_POST['advanced_search'])) {
+
+
+     $sql = 'SELECT * FROM `movie_detailtb` WHERE ';
+     if (isset($_POST['genre'])) {
+        $sql .= '`movie_genre` LIKE "%'.$_POST['genre'].'%" AND';
+     }
+     if (isset($_POST['rating'])) {
+        for ($i=$_POST['rating']; $i <= 8 ; $i++) {             
+            $sql .= '`movie_rating` LIKE "%'.$i.'.%" OR';
+        } 
+        $sql .= '`movie_rating` LIKE "%9.%" AND';       
+     } 
+     if (isset($_POST['year'])) {
+        $sql .= '`movie_year` LIKE "%'.$_POST['year'].'%" AND';
+     } 
+     if (isset($_POST['language'])) {
+        $sql .= '`movie_language` LIKE "%'.$_POST['language'].'%"';
+     }   
+     // echo $sql;    
+     $result =  mysqli_query($conn, $sql);
+     $row = mysqli_fetch_all($result);
+     var_dump($row);
 }
 
-header('location:index.php');
+// header('location:index.php');
