@@ -4,7 +4,7 @@
         <?php        
         $message = "'Download.. ?'";
 if(isset($_SESSION['search_result'])){
-    echo '<h6 class="text-light mb-3">Search Result :</h6>';
+    echo '<h6 class="text-light mb-3">Search Result : '.count($_SESSION['search_result']).'</h6>';
     // var_dump($_SESSION['search_result']);
    for ($i=0; $i < count($_SESSION['search_result']) ; $i++) { 
     
