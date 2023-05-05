@@ -481,9 +481,13 @@ input[name="email"] {
     
 
 .advanced_search {
+    display: none;
     padding: 20px 0;
     font-weight: bold;
     color: #5a5a5a;
+}
+.advanced_search.show {
+   display: flex;
 }
 
 .advanced_search .form-select {

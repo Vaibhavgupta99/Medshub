@@ -38,7 +38,7 @@ document.querySelector('input[name="search"]').addEventListener('input',()=>{
 </script>
         </div>
         <div class="col-lg-4 login">
-         
+         <div class="btn btn-dark myasbtn">AS</div>
         <?php
 
 if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
@@ -106,7 +106,7 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
         <option value="" selected>All</option>
 
                 <?php
-                $language = ['English', 'Hindi', 'South', 'Chinese', 'Korean', 'japanese', 'Other'];
+                $language = ['English', 'Hindi', 'South', 'Chinese', 'Korean', 'Japanese', 'Telugu', 'Tamil', 'Kannada ', 'Malayalam', 'Other'];
               for ($i=0; $i < sizeof($language); $i++) { 
                 echo '<option value="'.$language[$i].'">'.$language[$i].'</option>';
               }

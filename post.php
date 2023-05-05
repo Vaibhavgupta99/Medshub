@@ -48,7 +48,7 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                 <label class="mb-1" for="">Language:</label>  
                 <div class="row px-3 py-3">   
                 <?php
-  $language = ['English', 'Hindi', 'South', 'Chinese', 'Korean', 'japanese', 'Other'];
+  $language = ['English', 'Hindi', 'South', 'Chinese', 'Korean', 'Japanese', 'Telugu', 'Tamil', 'Kannada ', 'Malayalam', 'Other'];
   if (isset($row)) {
     $array = explode(', ', $row['movie_language']);
   }

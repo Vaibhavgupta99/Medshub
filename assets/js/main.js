@@ -24,10 +24,16 @@ setTimeout(() => {
 }, 300);
 }
 
+try {
+    document.querySelector('.myasbtn').addEventListener('click', ()=>{
+        document.querySelector('.advanced_search').classList.toggle('show')
+    })
+} catch (error) {
+    
+}
 
 try {
-    document.querySelector('.mymodalclose').addEventListener('click', ()=>{mymodalclose()})
-// document.querySelector('.mymodal').addEventListener('click', ()=>{mymodalclose()})
+    document.querySelector('.mymodalclose').addEventListener('click', ()=>{mymodalclose()}) 
 } catch (error) {
     
 }
