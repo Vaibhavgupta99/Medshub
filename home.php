@@ -14,7 +14,7 @@ if(isset($_SESSION['search_result'])){
     <div style="background:url(./assets/uploads/'.$_SESSION['search_result'][$i][2].')" class="img">
     <p class="rating"><i class="fa fa-star"></i>'.$_SESSION['search_result'][$i][5].'</p>
     <div class="detail">    
-        <h5 class="mb-2 dd">'.$_SESSION['search_result'][$i][1].'</h5>
+        <h1 class="mb-2 dd">'.$_SESSION['search_result'][$i][1].'</h1>
         <p class="mb-2 dd">'.strtok($_SESSION['search_result'][$i][6], "'").'</p> 
         <p class="language">'.$_SESSION['search_result'][$i][3].'</p>
         <a href="index.php?id='.$_SESSION['search_result'][$i][0].'&page='.$_SESSION['page'].'">
@@ -89,7 +89,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     <p class="rating"><i class="fa fa-star"></i>'.$row['movie_rating'].'</p>
     <div class="detail">
     
-        <h5 class="mb-2 dd">'.$row['movie_name'].'</h5>
+        <h1 class="mb-2 dd">'.$row['movie_name'].'</h1>
         <p class="mb-2 dd">'.strtok($row['movie_genre'], "'").'</p>
         <p class="language">'.$row['movie_language'].'</p>
        <!-- <a onclick="return confirm('.$message.')" target="_blank" href="download.php?id='.$row['id'].'">
@@ -111,7 +111,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     echo' 
     <p class="rating"><i class="fa fa-star"></i>'.$row['movie_rating'].'</p>
      <div class="detail">
-        <h5 class="mb-2 dd">'.$row['movie_name'].'</h5>
+        <h1 class="mb-2 dd">'.$row['movie_name'].'</h1>
         <p class="mb-2 dd">'.strtok($row['movie_genre'], "'").'</p>
         <p class="language">'.$row['movie_language'].'</p>
        <!-- <a onclick="return confirm('.$message.')" target="_blank" href="download.php?id='.$row['id'].'">
