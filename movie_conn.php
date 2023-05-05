@@ -308,16 +308,17 @@ $state = $_POST['state'];
     // var_dump($row);
 }elseif (isset($_POST['advanced_search'])) {
 
-
      $sql = 'SELECT * FROM `movie_detailtb` INNER JOIN `movie_linktb` ON  `movie_detailtb`.id = `movie_linktb`.id WHERE ';
+     
      if (isset($_POST['genre'])) {
         $sql .= '`movie_genre` LIKE "%'.$_POST['genre'].'%" AND';
      }
      if (isset($_POST['rating'])) {
+        $sql.='(';
         for ($i=$_POST['rating']; $i <= 8 ; $i++) {             
             $sql .= '`movie_rating` LIKE "%'.$i.'.%" OR';
         } 
-        $sql .= '`movie_rating` LIKE "%9.%" AND';       
+        $sql .= '`movie_rating` LIKE "%9.%") AND';       
      } 
      if (isset($_POST['year'])) {
         $sql .= '`movie_year` LIKE "%'.$_POST['year'].'%" AND';
@@ -326,13 +327,13 @@ $state = $_POST['state'];
         $sql .= '`movie_language` LIKE "%'.$_POST['language'].'%"';
      }  
      $sql .= 'ORDER BY `movie_detailtb`.movie_rating DESC'; 
-     //echo $sql;    
+    // echo $sql;    
      $result =  mysqli_query($conn, $sql);
      $row = mysqli_fetch_all($result);
 
       $_SESSION['search_result'] = $row;
       $_SESSION['page'] = 1;
-    //var_dump($row);
+   // var_dump($row);
 }
 
 header('location:index.php');
