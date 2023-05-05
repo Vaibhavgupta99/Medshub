@@ -38,7 +38,7 @@ document.querySelector('input[name="search"]').addEventListener('input',()=>{
 </script>
         </div>
         <div class="col-lg-4 login">
-         <div class="btn btn-dark myasbtn">AS</div>
+         <div title="Advanced Search" class="btn btn-dark myasbtn">AS</div>
         <?php
 
 if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
