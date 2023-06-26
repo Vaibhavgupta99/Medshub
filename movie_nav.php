@@ -26,7 +26,10 @@
            <input required class="form-control" type="search" name="search_data" placeholder="Quick Search">
             <button title="search" class="input-group-text" type="submit"><i class="fa fa-search"></i></button>
            </div>
+          
         </form>
+        
+        
         
         <!-- <div class="search_btn">
     <input id="myInput" class="form-control" name="search" placeholder="Quick Search" type="text">
@@ -47,6 +50,9 @@ document.querySelector('input[name="search"]').addEventListener('input',()=>{
      document.querySelector('#search').href = `./movie_conn.php?search=${document.querySelector('input[name="search"]').value}&page=<?= isset($_GET['page'])? $_GET['page']:1?>`
    })
 </script> -->
+        </div>
+        <div class="col-lg-4">
+          <div class="games"></div>
         </div>
         <div class="col-lg-4 login">
           <!-- <i class="fa fa-bars"></i> -->

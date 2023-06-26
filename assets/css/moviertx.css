@@ -291,7 +291,25 @@ a {
     color:#fff;
 }
 
+.games {
+    background: url(../images/games_logo.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 79px;
+    height: 50px;
+    float: right;
+    cursor: pointer;
+    filter: drop-shadow(2px 4px 6px black);    
+}
+
 @media (max-width:640px) {
+
+    .games {
+        transform: translateY(-100px);
+    }
+
+
     .img .img_hide {
         left: 25.5%;
     }   
