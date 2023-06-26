@@ -55,7 +55,7 @@ echo '<hr>';
  unset($_SESSION['search_result']);
 ?>
             <?php
-$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 
 if (isset($_GET['page']) || isset($_SESSION['page'])) {
     if(isset($_GET['page'])){

@@ -1,10 +1,10 @@
 <?php
 
-// $conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992');
+// $conn = mysqli_connect('localhost', 'root', '');
 // $sql = 'CREATE DATABASE IF NOT EXISTS `vegamovies_db`';
 // mysqli_query($conn, $sql);
 
-$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 $sql = 'CREATE TABLE IF NOT EXISTS `u577668149_movie_db`.`vegamovies_tb` ( `id` INT NOT NULL AUTO_INCREMENT , `name` VARCHAR(255) NOT NULL , `link` varchar(255) NOT NULL , PRIMARY KEY (`id`)) ENGINE = MyISAM;';
 mysqli_query($conn, $sql);
 

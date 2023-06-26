@@ -1,6 +1,6 @@
 <?php
 session_start();
-$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 
 if ((isset($_POST['movie_upload']) && isset($_SESSION['row']) || isset($_POST['movie_update']))) {  
     
@@ -359,7 +359,7 @@ $sql = "INSERT INTO `movie_linktb`(`id` ,`movie_link`,`movielink480`, `movielink
     $pass = md5($pass);
 
     $superAdmin_email = 'admin@gmail.com';
-    $superAdmin_pass = md5('M@n!sh@1992');
+    $superAdmin_pass = md5('');
 
     $sql = 'SELECT * FROM movie_usertb WHERE email = "'.$email.'" AND pass = "'.$pass.'" AND status = 1';
     $result = mysqli_query($conn, $sql);

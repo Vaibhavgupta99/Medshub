@@ -4,7 +4,7 @@ if (!isset($_SESSION['admin'])) {
     header('location:./');
 } 
 
-$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
     if (isset($_GET['getsearch'])) {
 
         $sql = 'SELECT * FROM `vegamovies_tb` WHERE `name` LIKE "%'.$_GET['getsearch'].'%" ORDER BY `id` DESC';

@@ -1,6 +1,6 @@
 <?php
 
-$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 
 
  $sql_id = 'SELECT id FROM movie_detailtb ORDER BY id DESC LIMIT 1';

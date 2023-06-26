@@ -2,12 +2,12 @@
 session_start();
 
 // //connect server and create database u577668149_movie_db
-// $conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992');
+// $conn = mysqli_connect('localhost', 'root', '');
 // $sql = 'CREATE DATABASE IF NOT EXISTS u577668149_movie_db';
 // mysqli_query($conn, $sql);
 
 // create table movie_usertb
-$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 // $sql = 'CREATE TABLE `u577668149_movie_db`.`movie_usertb` ( `id` INT(11) NOT NULL AUTO_INCREMENT , `name` VARCHAR(25) NOT NULL , `email` VARCHAR(25) NOT NULL , `phone` VARCHAR(15) NOT NULL , `pass` VARCHAR(255) NOT NULL , `status` INT(1) NOT NULL , `date` VARCHAR(25) NOT NULL , `upload_count` INT(4) NOT NULL , PRIMARY KEY (`id`), UNIQUE (`email`))';
 // mysqli_query($conn, $sql);
 
