@@ -226,9 +226,9 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                 <input placeholder="check" class="form-check-input" type="checkbox" <?php if (isset($row)) {
                    echo $row['webseries']?'checked="true"':'';
                 } ?>  name="webseries" value="1"> <span>Web-Series:</span>
-                <div class="webseries_hide hide <?php 
-                if (isset($row)) {
-                    $row['webseries']?'':'hide';
+                <div class="webseries_hide <?php 
+                if (!isset($row)) {
+                    echo 'hide';
                 }
                 ?> ">
                 <div class="row">
@@ -241,7 +241,7 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                 <!--</div>-->
                 <div class="ep_input mt-2" style="<?php 
                 if (isset($row)) {
-                    $row['webseries']?'display:none':'';
+                    echo 'display:none';
                 }
                 ?>"  ></div>
                 </div>   
