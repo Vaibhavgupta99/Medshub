@@ -1,6 +1,7 @@
 <?php
 
  $conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
+//  $conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db'); 
 
 if (isset($_GET['post_id'])) {
     $sql ='SELECT * FROM `movie_detailtb` INNER JOIN `movie_linktb` ON `movie_detailtb`.id = `movie_linktb`.id WHERE `movie_detailtb`.id = '.$_GET['post_id'].'';
