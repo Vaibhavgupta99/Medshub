@@ -343,10 +343,3 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
     </div>
 </section>
 </form>
-
-<!-- <script>
-    localStorage.setItem("./assets/images/cm.jpg", "./assets/uploads/cm.jpg");
-</script>
-
-
-<script src="./assets/js/img_comp.js"></script> -->
