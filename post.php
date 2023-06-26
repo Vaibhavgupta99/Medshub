@@ -1,6 +1,6 @@
 <?php
 
- $conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
+ $conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
 
 if (isset($_GET['post_id'])) {
     $sql ='SELECT * FROM `movie_detailtb` INNER JOIN `movie_linktb` ON `movie_detailtb`.id = `movie_linktb`.id WHERE `movie_detailtb`.id = '.$_GET['post_id'].'';
@@ -45,10 +45,27 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                 
                 accept="image/jpeg" >
                 
+                
+                <!-- cover image -->
+                <div>
+                <label class="mb-1" for="">Cover Image:</label>
+                <br>
+                <?php echo (isset($row['movie_cover']))? '<div class="row"><div class="col-6"><img width="200px" src="./assets/uploads/'.$row['movie_cover'].'"></div><div class="col-6" ><label for="change_img_input_cover">
+                <img width="200px" class="mb-3" id="change_img_cover" src="./assets/images/poster_demo.jpg" alt=""></label> 
+                </div></div>': '<label for="change_img_input_cover"><img width="200px" class="mb-3" id="change_img_cover" src="./assets/images/cover_demo.jpg" alt=""></label>'; ?>
+                
+                <input id="change_img_input_cover" <?php if (!isset($row['movie_cover'])) {
+                    echo "required";
+                } ?> name="cover" class="form-control mb-3" type="file"
+                
+                accept="image/jpeg" >
+                </div>
+                
+                
                 <label class="mb-1" for="">Language:</label>  
                 <div class="row px-3 py-3">   
                 <?php
-  $language = ['English', 'Hindi', 'South', 'Chinese', 'Korean', 'Japanese', 'Telugu', 'Tamil', 'Kannada ', 'Malayalam', 'Other'];
+  $language = ['English', 'Hindi', 'South', 'Chinese', 'Korean', 'Bengali', 'Punjabi', 'Japanese', 'Telugu', 'Tamil', 'Kannada', 'Malayalam', 'Other'];
   if (isset($row)) {
     $array = explode(', ', $row['movie_language']);
   }
@@ -87,20 +104,16 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                 if (isset($row['movie_year'])) {
                     echo '<option hidden selected value="'.$row['movie_year'].'">'.$row['movie_year'].'</option>';
                 }
+                 for ($i=date("Y"); $i >= 1991; $i--) { 
+                echo '<option value="'.$i.'">'.$i.'</option>';
+              }
                 ?>
-                    <script>
-                    const year = new Date().getFullYear()
-                    document.write(year)
-                    for (let i = year; i >= 1994; i--) {
-                        document.write(`<option value="${i}">${i}</option>`)                        
-                    }
-                    </script>
                     
                 </select>
 
                 <label class="mb-1 mt-3" for="">Rating:</label>
                 <select class="form-select" name="rating">
-                    <option  selected hidden>Rating Out of 10- </option>
+                    <option  selected hidden value="0" >NA</option>
                     <?php
                 if (isset($row['movie_rating'])) {
                     echo '<option hidden selected value="'.$row['movie_rating'].'">'.$row['movie_rating'].'</option>';
@@ -136,8 +149,12 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
 
                 <?php
 
-                $genre = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Horror', 'Biography', 'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Music', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War', 'Western'];
-
+                $genre = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Horror', 'Biography', 'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Music', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War', 'Western', 'Web-series', 'Disney', 'Marvel'];
+                
+                sort($genre);
+                
+                
+ 
                 if (isset($row)) {
                     $array_genre = explode(', ', $row['movie_genre']);
                   }
@@ -185,7 +202,7 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                 }
                 ?>
     <script>
-        film_i = ['Bollywood','Hollywood' , 'South-Indian', 'South-Korean','Other']
+        film_i = ['Bollywood','Hollywood' , 'South-Indian', 'South-Korean','Web-Series','Other']
         film_i.forEach(i => {
             document.write(`<option value="${i}">${i}</option>`)
         });
@@ -194,13 +211,109 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
             
 
 <label class=" mt-3" for="">Link:</label>
-                <input value="<?php echo (isset($row['movie_link']))? $row['movie_link']: ''; ?>"  name="link" class="form-control mb-2" placeholder="Download link... (url)" type="text" >
+                <input value="<?php echo (isset($row['movie_link']))? $row['movie_link']: ''; ?>"  name="link" class="form-control mb-2" placeholder="4k Download link... (url)" type="text" >
                 
                 <input value="<?php echo (isset($row['movielink480']))? $row['movielink480']: ''; ?>"  name="link480" class="form-control mb-2" placeholder="480p Download link... (url)" type="text" >
 
                 <input value="<?php echo (isset($row['movielink720']))? $row['movielink720']: ''; ?>"  name="link720" class="form-control mb-2" placeholder="720p Download link... (url)" type="text" >
 
                 <input value="<?php echo (isset($row['movielink1080']))? $row['movielink1080']: ''; ?>"  name="link1080" class="form-control mb-2" placeholder="1080p Download link... (url)" type="text" >
+                
+                  <!-- start Web Series -->
+
+              <div class="webseries">
+                <input placeholder="check" class="form-check-input" type="checkbox" <?= $row['webseries']?'checked="true"':''?>  name="webseries" value="1"> <span>Web-Series:</span>
+                <div class="webseries_hide <?= $row['webseries']?'':'hide'?> ">
+                <div class="row">
+                <!--<div class="col-8">-->
+                <!--<input class="form-control ep_count" type="number" placeholder="Number of input">-->
+                
+                <!--</div>-->
+                <!--<div class="col-2">-->
+                <!--<button class="btn btn-primary ep_click">ADD</button>-->
+                <!--</div>-->
+                <div class="ep_input mt-2" style="<?= $row['webseries']?'display:none':''?>"  ></div>
+                </div>   
+                   
+                  <script>
+                  
+                     var obj = {}
+
+                        obj = <?php
+                        if($row['webseries']){
+                            echo $row['movie_link'];
+                        }else{
+                            echo '{}';
+                        }
+                        ?>
+                        
+                        <?php
+                        if($row['webseries']){
+                           ?>
+                           document.querySelector('input[name="link"]').value =  JSON.stringify(obj)
+                           <?php
+                        }
+                        ?>
+                        
+                       
+                       
+                        function add(i, j) {
+                            
+                            
+                            obj[i] = j
+
+                            document.querySelector('input[name="link"]').value =  JSON.stringify(obj)
+                            console.log(obj)
+                        }
+                        
+                                 try {
+
+                            document.querySelector('input[name="webseries"]').addEventListener('change',()=>{
+                             document.querySelector('.webseries_hide').classList.toggle('hide')
+                            })
+                            for (var i = 0; i < 21; i++) {
+                            document.querySelector('.ep_input').innerHTML += `<input onchange="add('ep${i+1} - 480p',this.value)" class="form-control" type="text" placeholder="Ep${i+1} 480p link">
+                            <input onchange="add('ep${i+1} - 720p',this.value)" class="form-control my-1" type="text" placeholder="Ep${i+1} 720p link">
+                            <input onchange="add('ep${i+1} - 1080p',this.value)" class="form-control mb-4"  type="text" placeholder="Ep${i+1} 1080p link">`
+                          }
+                        } catch (e) {
+                            
+                        } 
+                    </script>  
+                  
+                        
+   
+                    <?php 
+                    
+                    
+                
+                if($row['webseries']) {
+                    $row_obj = json_decode($row['movie_link'],true);
+                   
+                    // <input onchange="add('ep1 - 480p',this.value)" class="form-control" type="text" placeholder="Ep1 480p link">
+                    // <input onchange="add('ep1 - 720p',this.value)" class="form-control my-1" type="text" placeholder="Ep1 720p link">
+                    // <input onchange="add('ep1 - 1080p',this.value)" class="form-control mb-4"  type="text" placeholder="Ep1 1080p link">
+                    
+                    
+                     for ($i = 1; $i <= 21; $i++) {
+                           echo "
+                           <input onchange='".sprintf('add("ep%u - 480p",this.value)',$i)."' class='form-control' type='text' placeholder='".sprintf('ep%u - 480p',$i)."' value='".$row_obj[sprintf('ep%u - 480p',$i)]."' >
+                           <input onchange='".sprintf('add("ep%u - 720p",this.value)',$i)."' class='form-control my-1' type='text' placeholder='".sprintf('ep%u - 720p',$i)."' value='".$row_obj[sprintf('ep%u - 720p',$i)]."' >
+                           <input onchange='".sprintf('add("ep%u - 1080p",this.value)',$i)."' class='form-control mb-4' type='text' placeholder='".sprintf('ep%u - 1080p',$i)."' value='".$row_obj[sprintf('ep%u - 1080p',$i)]."' >";
+                          }
+
+//   foreach($row_obj as $x => $val) {
+//   echo "<input onchange='add(&#39".$x."&#39,&#39".$val."&#39)' class='form-control my-1' type='text' value='".$val."' placeholder='".$x."'>";
+//   }
+  
+                }
+                
+                ?>
+                </div>
+              </div>
+            <!-- end Web Series -->
+                
+                
             </div>
             
             <div class="col-lg-12">

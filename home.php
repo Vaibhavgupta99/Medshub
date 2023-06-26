@@ -1,7 +1,9 @@
 <section class="movie_">
-    <div class="container">
+    <div class="container-fluid">
         <div class="row">  
-        <?php        
+        <div class="col-lg-12">
+            <div class="row">
+                <?php        
         $message = "'Download.. ?'";
 if(isset($_SESSION['search_result'])){
     echo '<h6 class="text-light mb-3">Search Result : '.count($_SESSION['search_result']).'</h6>';
@@ -11,13 +13,31 @@ if(isset($_SESSION['search_result'])){
     /* echo '<h1 style="color:#fff;">'.$_SESSION['search_result'][$i][1].'</h1>'; */
     if($_SESSION['search_result'][$i][12] != '' || $_SESSION['search_result'][$i][13] != '' || $_SESSION['search_result'][$i][14] != '' || $_SESSION['search_result'][$i][15] != ''){
           echo '<div class="col-lg-2 col-md-4 col-6 px-2">
-    <div style="background:url(./assets/uploads/'.$_SESSION['search_result'][$i][2].')" class="img">
-    <p class="rating"><i class="fa fa-star"></i>'.$_SESSION['search_result'][$i][5].'</p>
+    <div style="background:#000 url(./assets/uploads/'.$_SESSION['search_result'][$i][2].')" class="img">';
+      $delete_msg = "Are you sure, Delete..?";
+     echo '<div class="update">
+        ';
+        
+       $color = 'yellowgreen';
+        if(isset($_SESSION['admin'])){
+             echo '<a href="?post_id='.$_SESSION['search_result'][$i][0].'"><i class="fa fa-pen-to-square '.$color.'"></i></a>';
+        }
+       
+        
+        if(isset($_SESSION['superadmin'])){
+             echo '<a href="?post_id='.$_SESSION['search_result'][$i][0].'"><i class="fa fa-pen-to-square '.$color.'"></i></a>';
+             echo'<a onclick="return confirm();" href="?post_delete='.$_SESSION['search_result'][$i][0].'"><i class="fa fa-trash-can"></i></a>';
+             
+        }
+        
+        echo'
+        </div>';
+    echo '<p class="rating"><i class="fa fa-star"></i>'.($_SESSION['search_result'][$i][5]?$_SESSION['search_result'][$i][5]:"NA").'</p>
     <div class="detail">    
         <h1 class="mb-2 dd">'.$_SESSION['search_result'][$i][1].'</h1>
         <p class="mb-2 dd">'.strtok($_SESSION['search_result'][$i][6], "'").'</p> 
         <p class="language">'.$_SESSION['search_result'][$i][3].'</p>
-        <a href="index.php?id='.$_SESSION['search_result'][$i][0].'&page='.$_SESSION['page'].'">
+        <a href="?id='.$_SESSION['search_result'][$i][0].'&page='.$_SESSION['page'].'">
         <div class="btn btn-primary">Download</div>
         </a>
     </div>
@@ -35,7 +55,7 @@ echo '<hr>';
  unset($_SESSION['search_result']);
 ?>
             <?php
-$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
 
 if (isset($_GET['page']) || isset($_SESSION['page'])) {
     if(isset($_GET['page'])){
@@ -48,7 +68,7 @@ if (isset($_GET['page']) || isset($_SESSION['page'])) {
     
 } else {
     if(isset($_SESSION['superadmin']) | isset($_SESSION['admin'])){
-        $sql = 'SELECT * FROM `movie_detailtb` INNER JOIN `movie_linktb` ON `movie_detailtb`.id = `movie_linktb`.id ORDER BY `movie_detailtb`.id DESC';
+        $sql = 'SELECT * FROM `movie_detailtb` INNER JOIN `movie_linktb` ON `movie_detailtb`.id = `movie_linktb`.id ORDER BY `movie_detailtb`.id DESC LIMIT 50';
     $result = mysqli_query($conn, $sql);
         
     }else{
@@ -65,7 +85,7 @@ while ($row = mysqli_fetch_assoc($result)) {
     if (isset($_SESSION['superadmin']) | isset($_SESSION['admin'])) {
          
        echo '<div class="col-lg-2 col-md-4 col-6">
-    <div style="background:url(./assets/uploads/'.$row['movie_poster'].')" class="img">
+    <div style="background:#000 url(./assets/uploads/'.$row['movie_poster'].')" class="img">
     ';
     $delete_msg = "Are you sure, Delete..?";
      echo '<div class="update">
@@ -77,16 +97,16 @@ while ($row = mysqli_fetch_assoc($result)) {
             $color = 'yellowgreen';
         }
         
-       echo '<a href="index.php?post_id='.$row['id'].'"><i class="fa fa-pen-to-square '.$color.'"></i></a>';
+       echo '<a href="?post_id='.$row['id'].'"><i class="fa fa-pen-to-square '.$color.'"></i></a>';
         
         if(isset($_SESSION['superadmin'])){
-             echo'<a onclick="return confirm();" href="index.php?post_delete='.$row['id'].'"><i class="fa fa-trash-can"></i></a>';
+             echo'<a onclick="return confirm();" href="?post_delete='.$row['id'].'"><i class="fa fa-trash-can"></i></a>';
         }
         
         echo'
         </div>';
     echo' 
-    <p class="rating"><i class="fa fa-star"></i>'.$row['movie_rating'].'</p>
+    <p class="rating"><i class="fa fa-star"></i>'.($row['movie_rating']?$row['movie_rating']:"NA").'</p>
     <div class="detail">
     
         <h1 class="mb-2 dd">'.$row['movie_name'].'</h1>
@@ -95,7 +115,7 @@ while ($row = mysqli_fetch_assoc($result)) {
        <!-- <a onclick="return confirm('.$message.')" target="_blank" href="download.php?id='.$row['id'].'">
         <div class="btn btn-primary">Download</div>
         </a> -->
-        <a  href="index.php?id='.$row['id'].'">
+        <a  href="?id='.$row['id'].'">
         <div class="btn btn-primary">Download</div>
         </a>
     </div>
@@ -106,10 +126,10 @@ while ($row = mysqli_fetch_assoc($result)) {
         
          if($row['movie_link'] !='' || $row['movielink480'] !='' || $row['movielink720'] !='' || $row['movielink1080'] !=''){
              echo '<div class="col-lg-2 col-md-4 col-6 px-2 ">
-    <div style="background:url(./assets/uploads/'.$row['movie_poster'].')" class="img">
+    <div style="background:#000 url(./assets/uploads/'.$row['movie_poster'].')" class="img">
     ';
     echo' 
-    <p class="rating"><i class="fa fa-star"></i>'.$row['movie_rating'].'</p>
+    <p class="rating"><i class="fa fa-star"></i>'.($row['movie_rating']?$row['movie_rating']:"NA").'</p>
      <div class="detail">
         <h1 class="mb-2 dd">'.$row['movie_name'].'</h1>
         <p class="mb-2 dd">'.strtok($row['movie_genre'], "'").'</p>
@@ -117,7 +137,7 @@ while ($row = mysqli_fetch_assoc($result)) {
        <!-- <a onclick="return confirm('.$message.')" target="_blank" href="download.php?id='.$row['id'].'">
         <div class="btn btn-primary">Download</div>
         </a> -->
-        <a  href="index.php?id='.$row['id'].'&page='.(isset($_GET['page'])?$_GET['page']:1).'">
+        <a  href="?id='.$row['id'].'&page='.(isset($_GET['page'])?$_GET['page']:1).'">
         <div class="btn btn-primary">Download</div>
         </a>
      </div>
@@ -146,7 +166,7 @@ if ($count > 0) {
 
         if ($_GET['page']>1) {
            echo'
-    <a href="index.php?page='.($_GET['page']-1).'">
+    <a href="?page='.($_GET['page']-1).'">
     <div class="page-item">
     <span class="page-link">Previous</span>
     </div></a>';}
@@ -157,7 +177,7 @@ if ($count > 0) {
                 if ($i > ($count/30)) {
                     break;
                 }
-                echo '<a href="index.php?page='.($i+1).'">
+                echo '<a href="?page='.($i+1).'">
                 <div class="page-item ';
                 if ($_GET['page'] == $i+1) {
                     echo 'active';
@@ -167,7 +187,7 @@ if ($count > 0) {
             }
         }else {
             for ($i=($count-4); $i < $count ; $i++) { 
-                echo '<a href="index.php?page='.($i+1).'">
+                echo '<a href="?page='.($i+1).'">
                 <div class="page-item ';
                 if ($_GET['page'] == $i+1) {
                     echo 'active';
@@ -179,7 +199,7 @@ if ($count > 0) {
         
     } else {
         for ($i=0; $i < 4 ; $i++) { 
-            echo '<a href="index.php?page='.($i+1).'">
+            echo '<a href="?page='.($i+1).'">
             <div class="page-item ';
             if ($_GET['page'] == $i+1) {
                 echo 'active';
@@ -191,7 +211,7 @@ if ($count > 0) {
     
 
     if ($_GET['page']<($count/30)) { 
-        echo '<a href="index.php?page='.($_GET['page']+1).'">
+        echo '<a href="?page='.($_GET['page']+1).'">
         <div class="page-item">
         <span class="page-link">Next</span>
         </div>
@@ -209,20 +229,20 @@ if ($count > 0) {
         echo '<div class="col-lg-12"> <div class="mypagination">
         <nav aria-label="...">
     <div class="pagination ">
-    <a href="index.php?page=1">
+    <a href="?page=1">
     <div class="page-item"><span class="page-link">1</span></div>
     </a>
-    <a href="index.php?page=2">
+    <a href="?page=2">
     <div class="page-item" aria-current="page">
     <span class="page-link">2</span>
     </div></a>
-    <a href="index.php?page=3">
+    <a href="?page=3">
     <div class="page-item"><span class="page-link">3</span></div>
     </a>
-    <a href="index.php?page=4">
+    <a href="?page=4">
     <div class="page-item"><span class="page-link">4</span></div>
     </a>
-    <a href="index.php?page=5">
+    <a href="?page=5">
     <div class="page-item">
     <span class="page-link">Next</span>
     </div>
@@ -236,8 +256,12 @@ if ($count > 0) {
 
 
             ?>
-           
+            </div>
         </div>
+        
+        </div>
+        
+     
     </div>
 </section>
 
@@ -252,7 +276,7 @@ if (isset($_GET['id'])) {
         echo '
         <section class="mymodal">
         <div class="container mymodalcontainer">
-        <a href="index.php?page='.$_GET['page'].'">
+        <a href="?page='.$_GET['page'].'">
         <div class="mymodalclose">X</div></a>
             <div class="row p-5">
                 <div class="col-lg-12 pt-5">

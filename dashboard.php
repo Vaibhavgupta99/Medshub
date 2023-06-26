@@ -1,6 +1,6 @@
 
 <?php  //redirect
-$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db'); 
+$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db'); 
 
 if(isset($_SESSION['superadmin'])) {
 
@@ -18,10 +18,10 @@ $result = mysqli_query($conn, $sql);
         $sql = 'UPDATE `movie_usertb` SET `status` = "1" WHERE `id` = '.$_GET['id'].'';
         mysqli_query($conn, $sql);
     }
-    header('location:index.php');
+    header('location:./');
 }
 else {
-    header('location:index.php');
+    header('location:./');
 }?>
 
 

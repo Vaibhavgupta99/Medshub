@@ -24,6 +24,7 @@ setTimeout(() => {
 }, 300);
 }
 
+
 try {
     document.querySelector('.myasbtn').addEventListener('click', ()=>{
         document.querySelector('.advanced_search').classList.toggle('show')
@@ -47,6 +48,20 @@ function filechange() {
 try {
     document.querySelector('#change_img_input').addEventListener('change', (event)=>{
         filechange()
+    })
+}catch(error){}
+
+
+// cover image
+function filechangecover() {
+    x = document.getElementById('change_img_input_cover').files[0]
+    console.log(x)
+    document.getElementById('change_img_cover').setAttribute('src', URL.createObjectURL(x))
+}
+
+try {
+    document.querySelector('#change_img_input_cover').addEventListener('change', (event)=>{
+        filechangecover()
     })
 }catch(error){}
 

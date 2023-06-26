@@ -8,16 +8,27 @@
     }if (isset($_GET['refresh'])) {
       unset($_SESSION['search_result']);
       unset($_SESSION['page']);
+       unset($_SESSION['search_data']);
+      
+      header('location:./');
     }
     ?>
 
     <div class="container">
       <div class="row">
         <div class="col-lg-4">
-        <a class="logo" href="index.php?refresh=0">Moviertx</a>
+        <a class="logo" href="?refresh">
+          <div class="logo_skull"></div> Movie<span>rtx</span></a>
         </div>
         <div class="col-lg-4">
-        <div class="search_btn">
+       <form action="" method="get">
+           <div class="input-group">
+           <input required class="form-control" type="search" name="search_data" placeholder="Quick Search">
+            <button title="search" class="input-group-text" type="submit"><i class="fa fa-search"></i></button>
+           </div>
+        </form>
+        
+        <!-- <div class="search_btn">
     <input id="myInput" class="form-control" name="search" placeholder="Quick Search" type="text">
     <a href="" id="search" target="_blank" class="btn btn-danger">
     <i class="fa-brands fa-searchengin"></i>
@@ -35,14 +46,16 @@ input.addEventListener("keypress", function(event) {
 document.querySelector('input[name="search"]').addEventListener('input',()=>{
      document.querySelector('#search').href = `./movie_conn.php?search=${document.querySelector('input[name="search"]').value}&page=<?= isset($_GET['page'])? $_GET['page']:1?>`
    })
-</script>
+</script> -->
         </div>
         <div class="col-lg-4 login">
-         <div title="Advanced Search" class="btn btn-dark myasbtn">AS</div>
+          <!-- <i class="fa fa-bars"></i> -->
+            <!-- <div title="Advanced Search" class="btn btn-dark myasbtn">AS</div> -->
+         
         <?php
 
 if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
-  echo '<a href="./index.php?url=home.php">
+  echo '<a href="?url=moviertx">
   <div class="btn btn-primary update_post">
       Update Post
   </div>
@@ -52,11 +65,20 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
   <div class="btn btn-primary logout">
       Log Out
   </div>
+  </a>
+  <a href="./getlink.php">
+  <div class="btn btn-dark">
+      GET
+  </div>
   </a>';
 } else {
- echo '<div data-bs-toggle="modal" data-bs-target="#movie_Modal">
- <i id="fa-user" class="fa-solid fa-user text-light"></i>
-</div>';
+
+  if (isset($_GET['login'])) {
+    echo '<div data-bs-toggle="modal" data-bs-target="#movie_Modal">
+    <i id="fa-user" class="fa-solid fa-user text-light"></i>
+   </div>';
+  }
+
 }
 ?>
 
@@ -67,7 +89,7 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
       <div class="row advanced_search">  
         <div class="col-lg-2 col-4">
         <p>Genre:</p>
-          <select class="form-select" name="genre">
+          <select title="genre"  class="form-select" name="genre">
           <option value="" selected>All</option>
             <?php
             $genre = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Horror', 'Biography', 'Documentary', 'Drama', 'Family', 'Fantasy', 'History', 'Music', 'Musical', 'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller', 'War', 'Western'];
@@ -80,7 +102,7 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
         </div>
         <div class="col-lg-2 col-4">        
           <p>Rating:</p>
-          <select class="form-select" name="rating">
+          <select title="rating" class="form-select" name="rating">
           <option value="" selected>All</option>
             <?php
             for ($i=9; $i >= 1; $i--) { 
@@ -91,7 +113,7 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
         </div>
         <div class="col-lg-2 col-4">
         <p>Year:</p>
-        <select class="form-select" name="year"> 
+        <select title="year" class="form-select" name="year"> 
         <option value="" selected>All</option>                      
                 <?php
               for ($i=date("Y"); $i >= 1991; $i--) { 
@@ -102,7 +124,7 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
         </div>
         <div class="col-lg-2 col-4">
         <p>Language:</p>
-        <select class="form-select" name="language">  
+        <select title="language" class="form-select" name="language">  
         <option value="" selected>All</option>
 
                 <?php
@@ -127,7 +149,7 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
 </button> -->
 
 <!-- Modal -->
-<div class="modal fade" id="movie_Modal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="movie_Modal" tabindex="-1">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
