@@ -311,9 +311,9 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                             
                              for ($i = 1; $i <= 21; $i++) {
                                    echo "
-                                   <input onchange='".sprintf('add("ep%u - 480p",this.value)',$i)."' class='form-control' type='text' placeholder='".sprintf('ep%u - 480p',$i)."' value='".$row_obj[sprintf('ep%u - 480p',$i)]."' >
-                                   <input onchange='".sprintf('add("ep%u - 720p",this.value)',$i)."' class='form-control my-1' type='text' placeholder='".sprintf('ep%u - 720p',$i)."' value='".$row_obj[sprintf('ep%u - 720p',$i)]."' >
-                                   <input onchange='".sprintf('add("ep%u - 1080p",this.value)',$i)."' class='form-control mb-4' type='text' placeholder='".sprintf('ep%u - 1080p',$i)."' value='".$row_obj[sprintf('ep%u - 1080p',$i)]."' >";
+                                   <input onchange='".sprintf('add("ep%u - 480p",this.value)',$i)."' class='form-control' type='text' placeholder='".sprintf('ep%u - 480p',$i)."' value='".(isset($row_obj[sprintf('ep%u - 480p',$i)])?$row_obj[sprintf('ep%u - 480p',$i)]:'')."' >
+                                   <input onchange='".sprintf('add("ep%u - 720p",this.value)',$i)."' class='form-control my-1' type='text' placeholder='".sprintf('ep%u - 720p',$i)."' value='".(isset($row_obj[sprintf('ep%u - 720p',$i)])?$row_obj[sprintf('ep%u - 720p',$i)]:'')."' >
+                                   <input onchange='".sprintf('add("ep%u - 1080p",this.value)',$i)."' class='form-control mb-4' type='text' placeholder='".sprintf('ep%u - 1080p',$i)."' value='".(isset($row_obj[sprintf('ep%u - 1080p',$i)])?$row_obj[sprintf('ep%u - 1080p',$i)]:'')."' >";
                                   }
         
         //   foreach($row_obj as $x => $val) {
