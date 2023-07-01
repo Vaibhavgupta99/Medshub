@@ -240,11 +240,13 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                 <!--<div class="col-2">-->
                 <!--<button class="btn btn-primary ep_click">ADD</button>-->
                 <!--</div>-->
-                <div class="ep_input mt-2" style="<?php 
-                if (isset($row)) {
-                    echo 'display:none';
+                <div class="ep_input mt-2"  style="<?php
+                if(isset($row)){
+                    if($row['webseries']){
+                        echo 'display:none;';
+                    }
                 }
-                ?>"  ></div>
+                ?>" ></div>
                 </div>   
                    
                   <script>
