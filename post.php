@@ -232,6 +232,8 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                      if(!$row['webseries']){
                         echo 'hide';
                     }
+                }else {
+                    echo 'hide';
                 }
                 ?> ">
                 <div class="row">
