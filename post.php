@@ -228,8 +228,10 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                    echo $row['webseries']?'checked="true"':'';
                 } ?>  name="webseries" value="1"> <span>Web-Series:</span>
                 <div class="webseries_hide <?php 
-                if (!isset($row)) {
-                    echo 'hide';
+                if (isset($row)) {
+                     if(!$row['webseries']){
+                        echo 'hide';
+                    }
                 }
                 ?> ">
                 <div class="row">
