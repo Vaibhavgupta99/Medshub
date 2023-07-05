@@ -5,31 +5,18 @@
  $sql_game_tb = "CREATE TABLE IF NOT EXISTS `u577668149_movie_db`.`game_tb` (`id` INT NOT NULL AUTO_INCREMENT , `name` VARCHAR(50) NOT NULL , `size` VARCHAR(10) NOT NULL , `poster` VARCHAR(50) NOT NULL , `cover` VARCHAR(50) NOT NULL , `year` VARCHAR(15) NOT NULL , `genre` VARCHAR(50) NOT NULL , `torrent_link` VARCHAR(255) NOT NULL , `upload_date` VARCHAR(15) NOT NULL , `upload_id` INT NOT NULL , PRIMARY KEY (`id`)) ENGINE = MyISAM;";
  mysqli_query($conn, $sql_game_tb);
 
-if (isset($_GET['post_id'])) {
-    $sql ='SELECT * FROM `movie_detailtb` INNER JOIN `movie_linktb` ON `movie_detailtb`.id = `movie_linktb`.id WHERE `movie_detailtb`.id = '.$_GET['post_id'].'';
-    $result = mysqli_query($conn, $sql);
-    $row = mysqli_fetch_assoc($result);    
-}
-
-$sql_count = 'SELECT * FROM `movie_detailtb`';
-                $result_count = mysqli_query($conn, $sql_count);
-                $row_count = mysqli_fetch_all($result_count);
-                
-$sql_user = 'SELECT * FROM `movie_usertb`';
-                $result_user = mysqli_query($conn, $sql_user);
-                $row_user = mysqli_fetch_all($result_user);
 
 ?>
 
 
-<form action="./movie_conn.php" method="post" enctype="multipart/form-data">
+<form action="./game_conn.php" method="post" enctype="multipart/form-data">
 <section class="sec_post">
     <div class="container">
         <div class="row post bg_dark">
             <div class="col-lg-6">
             
                 <h2>Total Upload Game :  0</h2>
-               
+
                 
                 <label class="mb-1" for="">Poster:</label>
                 <br>
@@ -139,10 +126,10 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
         $m = "Confirm update.. ?";
 
         if (isset($row['id'])) {
-            echo '<input hidden name="id" type="text" value="'.$row['id'].'">
-            <input name="movie_update" class="btn btn-primary  mb-2 form-control" onclick="return confirm()" type="submit" value="Update">';
+            echo '<input hidden name="upload_id" type="text" value="'.$row['id'].'">
+            <input name="game_update" class="btn btn-primary  mb-2 form-control" onclick="return confirm()" type="submit" value="Game Update">';
         }else {
-           echo '<input name="movie_upload" class="btn btn-primary  mb-2 form-control" onclick="return confirm()" type="submit" value="Upload">';
+           echo '<input name="game_upload" class="btn btn-primary  mb-2 form-control" onclick="return confirm()" type="submit" value="Game Upload">';
         }
         
         ?>
