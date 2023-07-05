@@ -71,6 +71,8 @@
             <label class="mt-3" for="">Game Genre :</label>                
                 <div class="row px-3 py-3">
 
+                <input onchange="genre()" type="checkbox" name="genre" value="0" class="form-check-input">
+
                 
 
                 <?php
@@ -97,7 +99,7 @@
                         }
                     }
                     
-                    echo 'name="'.$genre[$i].'" class="form-check-input" type="checkbox" value="'.$genre[$i].'" id="'.$genre[$i].'">
+                    echo 'onchange="genre()" name="'.$genre[$i].'" class="form-check-input" type="checkbox" value="'.$genre[$i].'" id="'.$genre[$i].'">
                     <label class="form-check-label" for="'.$genre[$i].'">
                     '.$genre[$i].'
                     </label>
@@ -106,6 +108,12 @@
                 
                 ?>
                  
+                 <script>
+                    function genre() {
+                        alert(12345)
+                    }
+                 </script>
+
                 </div>
 
                 <div>
