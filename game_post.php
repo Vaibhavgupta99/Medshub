@@ -28,12 +28,8 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
         <div class="row post bg_dark">
             <div class="col-lg-6">
             
-                <h2>Total Upload Game :  <?php
-                
-                 echo count($row_count);
-                
-                ?></h2>
-                <p><?php echo $row_user[1][1],' = ', $row_user[1][7],' | ',$row_user[2][1],' = ', $row_user[2][7] ; ?>  <p>
+                <h2>Total Upload Game :  0</h2>
+               
                 
                 <label class="mb-1" for="">Poster:</label>
                 <br>
