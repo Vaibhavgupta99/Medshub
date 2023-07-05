@@ -52,7 +52,9 @@ document.querySelector('input[name="search"]').addEventListener('input',()=>{
 </script> -->
         </div>
         <div class="col-lg-4">
-          <div class="games"></div>
+         <a href="?game_post">
+         <div class="games"></div>
+         </a> 
         </div>
         <div class="col-lg-4 login">
           <!-- <i class="fa fa-bars"></i> -->
