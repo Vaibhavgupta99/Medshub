@@ -2,6 +2,9 @@
 
  $conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db'); 
 
+ $sql_game_tb = "CREATE TABLE IF NOT EXISTS `u577668149_movie_db`.`game_tb` (`id` INT NOT NULL AUTO_INCREMENT , `name` VARCHAR(50) NOT NULL , `size` VARCHAR(10) NOT NULL , `poster` VARCHAR(50) NOT NULL , `cover` VARCHAR(50) NOT NULL , `year` VARCHAR(15) NOT NULL , `genre` VARCHAR(50) NOT NULL , `torrent_link` VARCHAR(255) NOT NULL , `upload_date` VARCHAR(15) NOT NULL , `upload_id` INT NOT NULL , PRIMARY KEY (`id`)) ENGINE = MyISAM;";
+ mysqli_query($conn, $sql_game_tb);
+
 if (isset($_GET['post_id'])) {
     $sql ='SELECT * FROM `movie_detailtb` INNER JOIN `movie_linktb` ON `movie_detailtb`.id = `movie_linktb`.id WHERE `movie_detailtb`.id = '.$_GET['post_id'].'';
     $result = mysqli_query($conn, $sql);
