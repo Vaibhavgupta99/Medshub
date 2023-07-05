@@ -65,19 +65,15 @@
                </select>
 
                <label class="mb-1 mt-3" for="">Size:</label>
-               <input name="size" placeholder="Type size (MB-GB)" type="text" class="form-control">
+               <input required name="size" placeholder="Type size (MB-GB)" type="text" class="form-control">
               
                
             <label class="mt-3" for="">Game Genre :</label>                
-                <div class="row px-3 py-3">
-
-                <input onchange="genre()" type="checkbox" name="genre" value="0" class="form-check-input">
-
-                
+                <div class="row px-3 py-3">                
 
                 <?php
 
-                $genre = ['1st Person', '3rd Person', 'Adventure', 'Action', 'Arcade', 'Fighting', 'Horror', 'Shooter', 'Stealth', 'Sport', 'Simulator', 'Strategy', 'Racing', 'RPG'];
+                $genre = ['1st_Person', '3rd_Person', 'Adventure', 'Action', 'Arcade', 'Fighting', 'Horror', 'Shooter', 'Stealth', 'Sport', 'Simulator', 'Strategy', 'Racing', 'RPG'];
                 
                 sort($genre);
                 
@@ -107,12 +103,6 @@
                 }
                 
                 ?>
-                 
-                 <script>
-                    function genre() {
-                        alert(12345)
-                    }
-                 </script>
 
                 </div>
 
