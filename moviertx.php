@@ -1,5 +1,5 @@
 <?php
-$conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'u577668149_manish','M@n!sh@1992', 'u577668149_movie_db');
 ?>
 
 <section>
@@ -10,7 +10,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
             <a href="?moviertx=home">
             <div class="btn btn-light m-1"> <i class="fa fa-home"></i> Home</div>
             </a>
-            <a href="?order=year"><div class="btn btn-light cc m-1">Latest Movies</div></a>
+            <a href="?order=rating"><div class="btn btn-light cc m-1">Top Rated Movies</div></a>
                 <a href="?state=hollywood"><div class="btn btn-light cc m-1">Hollywood</div></a>
                 <a href="?state=bollywood"><div class="btn btn-light cc m-1">Bollywood</div></a>
                 <a href="?state=south-indian"><div class="btn btn-light cc m-1">South-Indian</div></a>
@@ -53,7 +53,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
               if(isset($_SESSION['admin'])){
                   $sql = 'SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detailtb`.`id`=`movie_linktb`.`id`'.(isset($_SESSION['search_data'])?'WHERE concat(`movie_name`,`movie_cast`, `movie_poster`, `movie_genre`, `movie_state`, `movie_rating`, `movie_year`,`movie_link`,`movielink480`,`movielink720`,`movielink1080`) LIKE "%'.$_SESSION['search_data'].'%"':'WHERE '.(isset($_SESSION['state'])?(sprintf('`movie_state` = "%s"',$_SESSION['state'])):1).'').' ORDER BY `movie_link` ASC,`movielink720` ASC,`movielink480` ASC,`movielink1080` ASC LIMIT 30 OFFSET '.(isset($_GET['page']) ?($_GET['page']-1)*30:0).'';
               }else {
-                  $sql = 'SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detailtb`.`id`=`movie_linktb`.`id`'.(isset($_SESSION['search_data'])?'WHERE concat(`movie_name`,`movie_cast`, `movie_poster`, `movie_genre`, `movie_state`, `movie_rating`, `movie_year`,`movie_link`,`movielink480`,`movielink720`,`movielink1080`) LIKE "%'.$_SESSION['search_data'].'%"':'WHERE '.(isset($_SESSION['state'])?(sprintf('`movie_state` = "%s"',$_SESSION['state'])):1).'').' ORDER BY'.(isset($_SESSION['order'])?'`movie_year` DESC ':'`movie_rating` DESC').', `movie_detailtb`.id DESC LIMIT 30 OFFSET '.(isset($_GET['page']) ?($_GET['page']-1)*30:0).'';
+                  $sql = 'SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detailtb`.`id`=`movie_linktb`.`id`'.(isset($_SESSION['search_data'])?'WHERE concat(`movie_name`,`movie_cast`, `movie_poster`, `movie_genre`, `movie_state`, `movie_rating`, `movie_year`,`movie_link`,`movielink480`,`movielink720`,`movielink1080`) LIKE "%'.$_SESSION['search_data'].'%"':'WHERE '.(isset($_SESSION['state'])?(sprintf('`movie_state` = "%s"',$_SESSION['state'])):1).'').' AND (`movie_linktb`.`movie_link` != "" OR `movie_linktb`.`movielink480` != "" OR `movie_linktb`.`movielink720` != "" OR `movie_linktb`.`movielink1080` != "") ORDER BY'.(isset($_SESSION['order'])?'`movie_rating` DESC':'`movie_year` DESC ').', `movie_detailtb`.id DESC LIMIT 30 OFFSET '.(isset($_GET['page']) ?($_GET['page']-1)*30:0).'';
               }
 
                 
@@ -92,16 +92,19 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
                             <h2>Download Quality:</h2>
                             <div class="btn_flex">';
 
-                          echo $row['movielink480'] ? '<a href="./download.php?id='.$row['id'].'&d_480=1" target="_blank" rel="noopener noreferrer"><div class="btn_download">480</div></a>':'';
+                          echo $row['movielink480'] ? '<a href="./download.php?id='.$row['id'].'&d_480=1" target="_blank" rel="noopener noreferrer"><div class="btn_download"><i class="fa-solid fa-download"></i> 480</div></a>':'';
 
-                          echo $row['movielink720'] ? '<a href="./download.php?id='.$row['id'].'&d_720=1" target="_blank" rel="noopener noreferrer"><div class="btn_download">720</div></a>':'';
+                          echo $row['movielink720'] ? '<a href="./download.php?id='.$row['id'].'&d_720=1" target="_blank" rel="noopener noreferrer"><div class="btn_download"><i class="fa-solid fa-download"></i> 720</div></a>':'';
 
-                          echo $row['movielink1080'] ? '<a href="./download.php?id='.$row['id'].'&d_1080=1" target="_blank" rel="noopener noreferrer"><div class="btn_download">1080</div></a>':'';
+                          echo $row['movielink1080'] ? '<a href="./download.php?id='.$row['id'].'&d_1080=1" target="_blank" rel="noopener noreferrer"><div class="btn_download"><i class="fa-solid fa-download"></i> 1080</div></a>':'';
                           
                           if($row['webseries']){
                               echo $row['movie_link'] ? '<a href="./download.php?id='.$row['id'].'&webseries=1" target="_blank" rel="noopener noreferrer"><div class="btn_download"><i class="fa-solid fa-cloud-arrow-down"></i> HQ</div></a>':'';
+                          }else if($row['movielink480'] =='' and $row['movielink720'] =='' and $row['movielink1080'] =='' and $row['movie_link'] ==''){
+                              echo "<p>Coming soon...</p>";
+                              
                           }else {
-                              echo $row['movie_link'] ? '<a href="./download.php?id='.$row['id'].'&d_other=1" target="_blank" rel="noopener noreferrer"><div class="btn_download">4k</div></a>':'';
+                              echo $row['movie_link'] ? '<a href="./download.php?id='.$row['id'].'&d_other=1" target="_blank" rel="noopener noreferrer"><div class="btn_download"><i class="fa-solid fa-download"></i> 4k</div></a>':'';
                           }
 
                           

@@ -1,6 +1,6 @@
 <?php
 session_start();
-$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'u577668149_manish', 'M@n!sh@1992', 'u577668149_movie_db');
 
 if ((isset($_POST['movie_upload']) && isset($_SESSION['row']) || isset($_POST['movie_update']))) {  
     
@@ -189,7 +189,7 @@ imagedestroy($dst_cover);
     $rating = 0;
    }
    
-   $genre1 = $genre2 = $genre3 = $genre4 = $genre5  = $genre6  = $genre7  = $genre8  = $genre9  = $genre10  = $genre11  = $genre12  = $genre13  = $genre14  = $genre15  = $genre16  = $genre17  = $genre18  = $genre19  = $genre20  = $genre21 = $genre22 = $genre23 = $genre24 ='';
+   $genre1 = $genre2 = $genre3 = $genre4 = $genre5  = $genre6  = $genre7  = $genre8  = $genre9  = $genre10  = $genre11  = $genre12  = $genre13  = $genre14  = $genre15  = $genre16  = $genre17  = $genre18  = $genre19  = $genre20  = $genre21 = $genre22 = $genre23 = $genre24 =$genre25 ='';
 
    if (isset($_POST['Action'])) {
     $genre1 = $_POST['Action'];
@@ -269,8 +269,11 @@ imagedestroy($dst_cover);
    if (isset($_POST['Marvel'])) {
     $genre24 = $_POST['Marvel'];
    }
+   if (isset($_POST['DC'])) {
+    $genre25 = $_POST['DC'];
+   }
 
-   $genre =  array($genre1,$genre2,$genre3,$genre4,$genre5,$genre6,$genre7,$genre8,$genre9,$genre10,$genre11,$genre12,$genre13,$genre14,$genre15,$genre16,$genre17,$genre18,$genre19,$genre20,$genre21,$genre22,$genre23,$genre24);
+   $genre =  array($genre1,$genre2,$genre3,$genre4,$genre5,$genre6,$genre7,$genre8,$genre9,$genre10,$genre11,$genre12,$genre13,$genre14,$genre15,$genre16,$genre17,$genre18,$genre19,$genre20,$genre21,$genre22,$genre23,$genre24,$genre25);
    $genre = array_diff($genre, array(''));
    $genre = implode(", ", $genre);
    /* var_dump($genre); */
@@ -317,10 +320,10 @@ $state = $_POST['state'];
     mysqli_query($conn, $sql);
     }
     if ($imageFileType !== '') {        
-        $sql = 'UPDATE `movie_detailtb` SET  `movie_name`="'.$title.'",`movie_poster`="'.$db_name.'",`movie_language`="'.$lang.'",`movie_year`="'.$year.'",`movie_rating`="'.$rating.'",`movie_genre`="'.$genre.'",`movie_cast`="'.$cast.'",`movie_state`="'.$state.'",`upload_id`="'.$upload_id.'",`upload_dateTime`="'.$upload_dateTime.'" WHERE `id`="'.$_POST['id'].'"';
+        $sql = 'UPDATE `movie_detailtb` SET  `movie_name`="'.$title.'",`movie_poster`="'.$db_name.'",`movie_language`="'.$lang.'",`movie_year`="'.$year.'",`movie_rating`="'.$rating.'",`movie_genre`="'.$genre.'",`movie_cast`="'.$cast.'",`movie_state`="'.$state.'",`upload_id`="'.$upload_id.'",`upload_dateTime`="'.$upload_dateTime.'",`webseries`="'.$webseries.'" WHERE `id`="'.$_POST['id'].'"';
     mysqli_query($conn, $sql);
     } else {
-        $sql = 'UPDATE `movie_detailtb` SET `movie_name`="'.$title.'",`movie_language`="'.$lang.'",`movie_year`="'.$year.'",`movie_rating`="'.$rating.'",`movie_genre`="'.$genre.'",`movie_cast`="'.$cast.'",`movie_state`="'.$state.'",`upload_id`="'.$upload_id.'",`upload_dateTime`="'.$upload_dateTime.'" WHERE `id`="'.$_POST['id'].'"';
+        $sql = 'UPDATE `movie_detailtb` SET `movie_name`="'.$title.'",`movie_language`="'.$lang.'",`movie_year`="'.$year.'",`movie_rating`="'.$rating.'",`movie_genre`="'.$genre.'",`movie_cast`="'.$cast.'",`movie_state`="'.$state.'",`upload_id`="'.$upload_id.'",`upload_dateTime`="'.$upload_dateTime.'",`webseries`="'.$webseries.'" WHERE `id`="'.$_POST['id'].'"';
     mysqli_query($conn, $sql);
     }
     
@@ -359,7 +362,7 @@ $sql = "INSERT INTO `movie_linktb`(`id` ,`movie_link`,`movielink480`, `movielink
     $pass = md5($pass);
 
     $superAdmin_email = 'admin@gmail.com';
-    $superAdmin_pass = md5('');
+    $superAdmin_pass = md5('M@n!sh@1992');
 
     $sql = 'SELECT * FROM movie_usertb WHERE email = "'.$email.'" AND pass = "'.$pass.'" AND status = 1';
     $result = mysqli_query($conn, $sql);
