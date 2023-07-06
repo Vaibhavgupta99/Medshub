@@ -19,6 +19,13 @@
         <div class="col-lg-4">
         <a class="logo" href="?refresh">
           <div class="logo_skull"></div> Movie<span>rtx</span></a>
+          <?php
+          if (isset($_SESSION['admin'])) {
+            echo '<a href="?url=game_post">
+            <div class="games"></div>
+            </a>';
+          }
+          ?> 
         </div>
         <div class="col-lg-4">
        <form action="" method="get">
@@ -50,13 +57,9 @@ document.querySelector('input[name="search"]').addEventListener('input',()=>{
      document.querySelector('#search').href = `./movie_conn.php?search=${document.querySelector('input[name="search"]').value}&page=<?= isset($_GET['page'])? $_GET['page']:1?>`
    })
 </script> -->
-        </div>
-        <div class="col-lg-4">
-         <a href="?url=game_post">
-         <div class="games"></div>
-         </a> 
-        </div>
+        </div>        
         <div class="col-lg-4 login">
+        
           <!-- <i class="fa fa-bars"></i> -->
             <!-- <div title="Advanced Search" class="btn btn-dark myasbtn">AS</div> -->
          
