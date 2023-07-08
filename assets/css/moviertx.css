@@ -305,6 +305,12 @@ a {
     top: 5px; 
 }
 
+.sec_post.game {
+    .bg_dark {
+        background: linear-gradient(45deg,rgb(0, 147, 206) ,#000);
+    }
+}
+
 @media (max-width:640px) {
 
     .img .img_hide {

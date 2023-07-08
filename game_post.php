@@ -10,7 +10,7 @@
 
 
 <form action="./game_conn.php" method="post" enctype="multipart/form-data">
-<section class="sec_post">
+<section class="sec_post game">
     <div class="container">
         <div class="row post bg_dark">
             <div class="col-lg-6">
