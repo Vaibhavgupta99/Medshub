@@ -354,8 +354,6 @@ $sql = "INSERT INTO `movie_linktb`(`id` ,`movie_link`,`movielink480`, `movielink
    
    /* var_dump($row); */
 
-
-
 } else if (isset($_POST['movie_login'])) {    
     $email = $_POST['li_email'];
     $pass = $_POST['li_pass'];

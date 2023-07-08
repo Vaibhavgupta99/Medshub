@@ -4,8 +4,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
 
 <section>
     <div class="container-fluid">
-      <div class="row m-lg-5 mb-2">
-     
+      <div class="row m-lg-5 mb-2">     
         <div class="col-lg-12 text-center">
             <a href="?moviertx=home">
             <div class="btn btn-light m-1"> <i class="fa fa-home"></i> Home</div>
@@ -220,4 +219,3 @@ $sql = 'SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detail
     ?>
     
 </section>
-
