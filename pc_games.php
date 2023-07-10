@@ -42,7 +42,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
               if(isset($_SESSION['admin'])){
                   $sql = 'SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detailtb`.`id`=`movie_linktb`.`id`'.(isset($_SESSION['search_data'])?'WHERE concat(`movie_name`,`movie_cast`, `movie_poster`, `movie_genre`, `movie_state`, `movie_rating`, `movie_year`,`movie_link`,`movielink480`,`movielink720`,`movielink1080`) LIKE "%'.$_SESSION['search_data'].'%"':'WHERE '.(isset($_SESSION['state'])?(sprintf('`movie_state` = "%s"',$_SESSION['state'])):1).'').' ORDER BY `movie_link` ASC,`movielink720` ASC,`movielink480` ASC,`movielink1080` ASC LIMIT 30 OFFSET '.(isset($_GET['page']) ?($_GET['page']-1)*30:0).'';
               }else {
-                  $sql = 'SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detailtb`.`id`=`movie_linktb`.`id`'.(isset($_SESSION['search_data'])?'WHERE concat(`movie_name`,`movie_cast`, `movie_poster`, `movie_genre`, `movie_state`, `movie_rating`, `movie_year`,`movie_link`,`movielink480`,`movielink720`,`movielink1080`) LIKE "%'.$_SESSION['search_data'].'%"':'WHERE '.(isset($_SESSION['state'])?(sprintf('`movie_state` = "%s"',$_SESSION['state'])):1).'').' AND (`movie_linktb`.`movie_link` != "" OR `movie_linktb`.`movielink480` != "" OR `movie_linktb`.`movielink720` != "" OR `movie_linktb`.`movielink1080` != "") ORDER BY'.(isset($_SESSION['order'])?'`movie_rating` DESC':'`movie_year` DESC ').', `movie_detailtb`.id DESC LIMIT 30 OFFSET '.(isset($_GET['page']) ?($_GET['page']-1)*30:0).'';
+                  $sql = "SELECT * FROM `game_tb` WHERE 1 `game_tb`.id DESC LIMIT 30 OFFSET ".(isset($_GET["page"])?($_GET["page"]-1)*30:0)."";
               }
 
                 
@@ -52,7 +52,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
  $a = 0;
                 while ($row = mysqli_fetch_assoc($result)) {
                    // var_dump($row);
-                    echo '<div class="col-xl-2 col-lg-3 col-md-4 col-4"><div onmouseover="show('.$a.')" class="img img'.$a.'" style="background: url(./assets/uploads/'.$row['movie_poster'].');">
+                    echo '<div class="col-xl-2 col-lg-3 col-md-4 col-4"><div onmouseover="show('.$a.')" class="img img'.$a.'" style="background: url(./assets/uploads/'.$row['poster'].');">
                     <div class="img_hide">
                      <div onclick="hide('.$a.')" class="fa_circle_xmark"><i  class="fa fa-circle-xmark "></i></div>
                         <div class="img_details" style="background: url(./assets/uploads/'.(isset($row['movie_cover'])?$row['movie_cover']:$row['movie_poster']).');">
