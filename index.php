@@ -101,7 +101,7 @@ if (isset($_SESSION['superadmin'])) {
         // include_once './home.php';
         include_once('./moviertx.php');
         // unset($_SESSION['search_data']);
-    } else {
+    }else{
         include_once './post.php';
     }
 } elseif (isset($_SESSION['row'])) {
@@ -109,7 +109,10 @@ if (isset($_SESSION['superadmin'])) {
     include_once './post.php';
 }
 elseif (isset($_GET['url'])) {
-    include_once './'.$_GET['url'];
+    if ($_GET['url'] == 'pc_games') {
+        $_SESSION['search_game'] = "0";
+    }
+    include_once './'.$_GET['url'].'.php';    
 } else {
     // include_once './home.php';
     include_once('./moviertx.php');

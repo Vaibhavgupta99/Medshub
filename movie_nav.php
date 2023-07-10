@@ -9,6 +9,7 @@
       unset($_SESSION['search_result']);
       unset($_SESSION['page']);
        unset($_SESSION['search_data']);
+       unset($_SESSION['search_game']);
       
       header('location:./');
     }
@@ -22,19 +23,42 @@
           <?php
           if (isset($_SESSION['admin'])) {
             echo '<a href="?url=game_post">
-            <div class="games"></div>
+            <div class="games">
+            <div class="games_btn">PC <span>Games</span></div>
+            </div>
+            </a>';
+          }else {
+            echo '<a href="?url=pc_games">
+            <div class="games">
+            <div class="games_btn">PC <span>Games</span></div>
+            </div>
             </a>';
           }
           ?> 
         </div>
         <div class="col-lg-4">
-       <form action="" method="get">
-           <div class="input-group">
-           <input required class="form-control" type="search" name="search_data" placeholder="Quick Search">
-            <button title="search" class="input-group-text" type="submit"><i class="fa fa-search"></i></button>
-           </div>
-          
-        </form>
+
+        <?php
+
+        if (isset($_SESSION['search_game'])) {
+          echo '<form action="" method="get">
+          <div class="input-group">
+          <input required class="form-control" type="search" name="search_game" placeholder="PC Game Search...">
+           <button title="search" class="input-group-text" type="submit"><i class="fa fa-search"></i></button>
+          </div>          
+       </form>';
+        } else {
+          echo '<form action="" method="get">
+          <div class="input-group">
+          <input required class="form-control" type="search" name="search_data" placeholder="Quick Search">
+           <button title="search" class="input-group-text" type="submit"><i class="fa fa-search"></i></button>
+          </div>          
+       </form>';
+        }
+        
+        
+        ?>
+        
         
         
         
