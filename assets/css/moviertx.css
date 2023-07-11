@@ -299,8 +299,9 @@ a {
     justify-content: center;
     align-items: center;
     height: 45px;
+}
 
-    .games_btn {
+.games .games_btn {
         height: 20px;
         cursor: pointer;
         filter: drop-shadow(2px 4px 6px black); 
@@ -315,7 +316,7 @@ a {
     letter-spacing: 1px;
     }
 
-    .games_btn span {
+.games .games_btn span {
         font-size: 14px;
         letter-spacing: normal;
         font-weight: lighter;
@@ -326,13 +327,9 @@ a {
         border-radius: 50px 30px 40px 15px;
         transform: translateX(15px);
     }
-    
-}
 
-.sec_post.game {
-    .bg_dark {
+.sec_post.game .bg_dark {
         background: linear-gradient(45deg,rgb(0, 147, 206) ,#000);
-    }
 }
 
 .btn_flex.torrent_btn{
