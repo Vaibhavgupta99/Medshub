@@ -124,6 +124,13 @@ while ($row = mysqli_fetch_all($result)) {
     $result = mysqli_query($conn,$sql);
     $row = mysqli_fetch_assoc($result);
     header('location:'.$row['link'].'');
+}else if(isset($_GET['torrent_id'])){
+    $sql = "SELECT `torrent_link` FROM `game_tb` WHERE `id` = '".$_GET['torrent_id']."' ";
+    $result = mysqli_query($conn,$sql);
+    $row = mysqli_fetch_assoc($result);
+
+    header('location: ./assets/game_uploads/game_torrents/'.$row['torrent_link'].'');
+
 }else{
     header('location:index.php');
 }

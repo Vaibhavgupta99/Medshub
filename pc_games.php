@@ -63,7 +63,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
                             <h2>Genre: '.$row['genre'].'</h2>
                             <h2>Size: '.$row['size'].'</h2>
                             <div class="btn_flex torrent_btn">
-                            <a href="./download.php?torrent_id='.$row['id'].'" target="_blank" rel="noopener noreferrer"><div class="btn_download "><i class="fa-solid fa-download"></i> Torrent Download</div></a>
+                            <a href="./download.php?torrent_id='.$row['id'].'" target="_blank" rel="noopener noreferrer"><div class="btn_download "><i class="fa-solid fa-download"></i> Torrent Download</div></a>                    
                             </div>
                         </div>
                     </div>
