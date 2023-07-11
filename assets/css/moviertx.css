@@ -337,7 +337,7 @@ a {
 
 .btn_flex.torrent_btn{
     justify-content: center;
-    margin-top: 20px;
+    margin-top: 30px;
 }
 
 @media (max-width:640px) {
