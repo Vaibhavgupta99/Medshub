@@ -335,6 +335,11 @@ a {
     }
 }
 
+.btn_flex.torrent_btn{
+    justify-content: center;
+    margin-top: 20px;
+}
+
 @media (max-width:640px) {
 
     .img .img_hide {
