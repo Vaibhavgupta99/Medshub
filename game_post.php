@@ -1,9 +1,13 @@
 <?php
 
- $conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db'); 
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db'); 
 
  $sql_game_tb = "CREATE TABLE IF NOT EXISTS `u577668149_movie_db`.`game_tb` (`id` INT NOT NULL AUTO_INCREMENT , `name` VARCHAR(50) NOT NULL , `size` VARCHAR(10) NOT NULL , `poster` VARCHAR(50) NOT NULL , `cover` VARCHAR(50) NOT NULL , `year` VARCHAR(15) NOT NULL , `genre` VARCHAR(50) NOT NULL , `torrent_link` VARCHAR(255) NOT NULL , `upload_date` VARCHAR(15) NOT NULL , `upload_id` INT NOT NULL , PRIMARY KEY (`id`)) ENGINE = MyISAM;";
  mysqli_query($conn, $sql_game_tb);
+ 
+ $sql_count = 'SELECT * FROM `game_tb`';
+                $result_count = mysqli_query($conn, $sql_count);
+                $row_count = mysqli_fetch_all($result_count);
 
 
 ?>
@@ -15,7 +19,11 @@
         <div class="row post bg_dark">
             <div class="col-lg-6">
             
-                <h2>Total Upload Game :  0</h2>
+                <h2>Total Upload Game :   <?php
+                
+                 echo count($row_count);
+                
+                ?></h2>
 
                 
                 <label class="mb-1" for="">Poster:</label>

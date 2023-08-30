@@ -31,7 +31,7 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
                  echo count($row_count);
                 
                 ?></h2>
-                <p><?php echo $row_user[1][1],' = ', $row_user[1][7],' | ',$row_user[2][1],' = ', $row_user[2][7] ; ?>  <p>
+                <p><?php echo $row_user[1][1],' = ', $row_user[1][7],' | ',$row_user[2][1],' = ', $row_user[2][7] ,' | ',$row_user[5][1],' = ', $row_user[5][7]; ?>  <p>
                 <label class="mb-1" for="">Title:</label>
                 <input value="<?php echo (isset($row['movie_name']))? $row['movie_name']: ''; ?>" required name="title" class="form-control mb-3" placeholder="Title" type="text" name="title">  
                 <label class="mb-1" for="">Image:</label>
@@ -292,14 +292,8 @@ $sql_user = 'SELECT * FROM `movie_usertb`';
    
                     <?php 
 
-                    if (isset($row)) {
-                        $row_obj = json_decode($row['movie_link'],true);
-                    }else {
-                        $row_obj = '';
-                    }
 
-
-                    
+ $row_obj = json_decode($row['movie_link'],true);
                            
                              for ($i = 1; $i <= 21; $i++) {
                                    echo "

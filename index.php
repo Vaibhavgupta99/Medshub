@@ -61,7 +61,15 @@ $conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 ?>
 <?php
 include_once './header.php'; 
+
+if (isset($_GET['url'])) {
+        if ($_GET['url'] == 'pc_games') {
+        $_SESSION['search_game'] = "search_game";
+}
 include_once './movie_nav.php';
+}else {
+        include_once './movie_nav.php';
+    }
 
 ?>
 
@@ -83,6 +91,9 @@ if (isset($_SESSION['superadmin'])) {
     
 }elseif (isset($_SESSION['admin'])) {
     if (isset($_GET['url'])) {
+        if ($_GET['url'] == 'pc_games') {
+        $_SESSION['search_game'] = "search_game";
+    }
         include_once './'.$_GET['url'].'.php';
     } elseif (isset($_GET['post_delete'])) {
         $sql = 'DELETE FROM `movie_detailtb` WHERE `movie_detailtb`.`id` = "'.$_GET['post_delete'].'"';
@@ -109,10 +120,9 @@ if (isset($_SESSION['superadmin'])) {
     include_once './post.php';
 }
 elseif (isset($_GET['url'])) {
-    if ($_GET['url'] == 'pc_games') {
-        $_SESSION['search_game'] = "0";
-    }
-    include_once './'.$_GET['url'].'.php';    
+    include_once './'.$_GET['url'].'.php';
+}elseif(isset($_GET['search_game'])){
+    include_once('./pc_games.php');
 } else {
     // include_once './home.php';
     include_once('./moviertx.php');

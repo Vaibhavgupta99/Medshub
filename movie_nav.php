@@ -22,11 +22,17 @@
           <div class="logo_skull"></div> Movie<span>rtx</span></a>
           <?php
           if (isset($_SESSION['admin'])) {
-            echo '<a href="?url=game_post">
-            <div class="games">
-            <div class="games_btn">PC <span>Games</span></div>
+            echo '<a href="?url=pc_games">
+            <div class="games pcgames">
+            <div class="games_btn">PC<span>Games</span></div>
             </div>
-            </a>';
+            </a>
+            <a href="?url=game_post">
+            <div class="games admin">
+            <div class="games_btn">G<span>Post</span></div>
+            </div>
+            </a>
+            ';
           }else {
             echo '<a href="?url=pc_games">
             <div class="games">
@@ -40,22 +46,18 @@
 
         <?php
 
-        if (isset($_SESSION['search_game'])) {
-          echo '<form action="" method="get">
+       echo '<form action="" method="get">
           <div class="input-group">
-          <input required class="form-control" type="search" name="search_game" placeholder="PC Game Search...">
+          <input required class="form-control" type="search" ';
+          if (isset($_SESSION['search_game'])){
+              echo 'name="search_game" placeholder="PC Game Search..."';
+          }else {
+              echo 'name="search_data" placeholder="Quick Search"';
+          }
+          echo'   >
            <button title="search" class="input-group-text" type="submit"><i class="fa fa-search"></i></button>
           </div>          
        </form>';
-        } else {
-          echo '<form action="" method="get">
-          <div class="input-group">
-          <input required class="form-control" type="search" name="search_data" placeholder="Quick Search">
-           <button title="search" class="input-group-text" type="submit"><i class="fa fa-search"></i></button>
-          </div>          
-       </form>';
-        }
-        
         
         ?>
         
@@ -225,3 +227,6 @@ if (isset($_SESSION['superadmin']) | isset($_SESSION['admin']) ) {
     </div>
   </div>
 </div>
+
+
+

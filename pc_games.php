@@ -1,5 +1,5 @@
 <?php
-$conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 ?>
 
 <section>
@@ -39,10 +39,11 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
                 unset($_SESSION['order']);
               }
               
-              if(isset($_SESSION['admin'])){
-                  $sql = 'SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detailtb`.`id`=`movie_linktb`.`id`'.(isset($_SESSION['search_data'])?'WHERE concat(`movie_name`,`movie_cast`, `movie_poster`, `movie_genre`, `movie_state`, `movie_rating`, `movie_year`,`movie_link`,`movielink480`,`movielink720`,`movielink1080`) LIKE "%'.$_SESSION['search_data'].'%"':'WHERE '.(isset($_SESSION['state'])?(sprintf('`movie_state` = "%s"',$_SESSION['state'])):1).'').' ORDER BY `movie_link` ASC,`movielink720` ASC,`movielink480` ASC,`movielink1080` ASC LIMIT 30 OFFSET '.(isset($_GET['page']) ?($_GET['page']-1)*30:0).'';
+              if(isset($_GET['search_game'])){
+                  $_SESSION['search_game'] = $_GET['search_game']; 
+                  $sql = "SELECT * FROM `game_tb` WHERE concat(name,poster,year,genre) like '%".$_SESSION['search_game']."%' LIMIT 30 OFFSET ".(isset($_GET["page"]) ?($_GET["page"]-1)*30:0)."";
               }else {
-                  $sql = "SELECT * FROM `game_tb` WHERE 1";
+                  $sql = "SELECT * FROM `game_tb` WHERE 1 LIMIT 30 OFFSET ".(isset($_GET["page"]) ?($_GET["page"]-1)*30:0)."";
               }
 
                 
@@ -63,7 +64,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
                             <h2>Genre: '.$row['genre'].'</h2>
                             <h2>Size: '.$row['size'].'</h2>
                             <div class="btn_flex torrent_btn">
-                            <a href="./download.php?torrent_id='.$row['id'].'" target="_blank" rel="noopener noreferrer"><div class="btn_download "><i class="fa-solid fa-download"></i> Torrent Download</div></a>                    
+                            <a download href="./assets/game_uploads/game_torrents/'.$row['torrent_link'].'" target="_blank" rel="noopener noreferrer"><div class="btn_download_torrent"><i class="fa-solid fa-download"></i> Torrent Download</div></a>
                             </div>
                         </div>
                     </div>
@@ -82,7 +83,12 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
     <?php
 
 
-$sql = 'SELECT * FROM `game_tb` WHERE 1';
+if(isset($_GET['search_game'])){
+                  $_SESSION['search_game'] = $_GET['search_game']; 
+                  $sql = "SELECT * FROM `game_tb` WHERE concat(name,poster,year,genre) like '%".$_SESSION['search_game']."%'";
+ }else {
+                  $sql = "SELECT * FROM `game_tb` WHERE 1  ";
+              }
     
 
     
@@ -105,7 +111,7 @@ $sql = 'SELECT * FROM `game_tb` WHERE 1';
       ?> "   href="<?php
       if (isset($_GET['page'])) {
         if ($_GET['page']> 1) {
-            echo '?page='.($_GET['page']-1);
+            echo '?url=pc_games&page='.($_GET['page']-1);
         }
       }?>" tabindex="-1">Previous</a> 
     </li>
@@ -121,7 +127,7 @@ $sql = 'SELECT * FROM `game_tb` WHERE 1';
         if (isset($_GET['page'])) {
           if($_GET['page']==$i){echo 'active';}
         }
-        echo' "><a class="page-link" href="?page='.$i.'">'.$i.'</a></li>';
+        echo' "><a class="page-link" href="?url=pc_games&page='.$i.'">'.$i.'</a></li>';
     }
    ?>
     
@@ -135,10 +141,10 @@ $sql = 'SELECT * FROM `game_tb` WHERE 1';
       ?>" href="<?php
       if (isset($_GET['page'])) {
         if ($_GET['page']< $count) {
-            echo '?page='.($_GET['page']+1);
+            echo '?url=pc_games&page='.($_GET['page']+1);
         }
       }else {
-        echo '?page=2';
+        echo '?url=pc_games&page=2';
       }?>">Next</a>
     </li>
   </ul>

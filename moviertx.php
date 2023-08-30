@@ -4,7 +4,8 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
 
 <section>
     <div class="container-fluid">
-      <div class="row m-lg-5 mb-2">     
+      <div class="row m-lg-5 mb-2">
+     
         <div class="col-lg-12 text-center">
             <a href="?moviertx=home">
             <div class="btn btn-light m-1"> <i class="fa fa-home"></i> Home</div>
@@ -62,7 +63,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
  $a = 0;
                 while ($row = mysqli_fetch_assoc($result)) {
                    // var_dump($row);
-                    echo '<div class="col-xl-2 col-lg-3 col-md-4 col-4"><div onmouseover="show('.$a.')" class="img img'.$a.'" style="background: url(./assets/uploads/'.$row['movie_poster'].');">
+                    echo '<div class="col-xl-2 col-lg-3 col-md-4 col-4"><div class="imgBG" style="background: url(./assets/uploads/'.$row['movie_poster'].');"><div onmouseover="show('.$a.')" class="img img'.$a.'" style="background:#6c6c6cbd url(./assets/uploads/'.$row['movie_poster'].');">
                     <div class="img_hide">
                      <div onclick="hide('.$a.')" class="fa_circle_xmark"><i  class="fa fa-circle-xmark "></i></div>
                         <div class="img_details" style="background: url(./assets/uploads/'.(isset($row['movie_cover'])?$row['movie_cover']:$row['movie_poster']).');">
@@ -109,6 +110,7 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
                           
                             
                            echo '
+                           </div>
                             </div>
                         </div>
                     </div>
@@ -120,10 +122,8 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
                 ?> 
         </div>
         
-        
          <div class="container mb-3">
       <div class="row word_search">
-        
         
          <?php
         //  if (isset($_GET['search_data'])) {
@@ -146,6 +146,19 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
         
     </div>
 </section>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5641387738299963"
+     crossorigin="anonymous"></script>
+<!-- ads2 -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-5641387738299963"
+     data-ad-slot="1803521000"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
 
 <section class="page mt-5">
     <?php
@@ -219,3 +232,4 @@ $sql = 'SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detail
     ?>
     
 </section>
+

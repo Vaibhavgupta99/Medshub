@@ -17,8 +17,19 @@ if (isset($_POST['game_upload'])) {
     $upload_date = date("d/m/Y");
 
 // start_torrent_upload_code
+$strtorrent = preg_replace('/[^A-Za-z0-9\-]/', '', str_replace('-', '', $name)); 
 $target_dir_torrent = "./assets/game_uploads/game_torrents/";
 $target_file_torrent = $target_dir_torrent . basename($_FILES["torrent"]["name"]);
+
+$torrentType = strtolower(pathinfo($target_file_torrent,PATHINFO_EXTENSION));
+
+$torrentName = basename($_FILES["torrent"]["name"]);
+$torrentNoExtension = preg_replace("/\.[^.]+$/", "", $torrentName);
+$newtorrentname = $strtorrent . rand(0000,9999) . '.' . $torrentType;
+$target_file_torrent = $target_dir_torrent.basename($newtorrentname);
+$db_name_torrent = basename($newtorrentname);
+
+$tmp_path_torrent = $_FILES["torrent"]["tmp_name"];
  
 if (move_uploaded_file($_FILES["torrent"]["tmp_name"], $target_file_torrent)) 
 {
@@ -231,12 +242,12 @@ if (isset($_POST['game_update'])) {
     mysqli_query($conn, $sql);
     
    } else {
-    $sql = "INSERT INTO `game_tb`(`name`, `size`, `poster`, `cover`, `year`, `genre`, `torrent_link`, `upload_date`, `upload_id`) VALUES ('".$name."','".$size."','".$db_name."','".$db_name_cover."','".$year."','".$genre."','".$torrent."','".$upload_date."','".$upload_id."')";
+    $sql = "INSERT INTO `game_tb`(`name`, `size`, `poster`, `cover`, `year`, `genre`, `torrent_link`, `upload_date`, `upload_id`) VALUES ('".$name."','".$size."','".$db_name."','".$db_name_cover."','".$year."','".$genre."','".$db_name_torrent."','".$upload_date."','".$upload_id."')";
     mysqli_query($conn, $sql); 
 
 }
 
-header('location:./');
+header('location:./?url=game_post');
 
 
 ?>
