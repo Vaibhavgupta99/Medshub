@@ -57,9 +57,16 @@ $conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 // $sql='ALTER TABLE `movie_detailtb` ADD `webseries` INT(15) NULL DEFAULT NULL AFTER `upload_dateTime`';
 // mysqli_query($conn, $sql);
 
+if (isset($_GET['post_id'])) {
+    $sql = "SELECT * FROM `movie_detailtb` WHERE `id`='".$_GET['post_id']."'";
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
 
+}
 ?>
+
 <?php
+
 include_once './header.php'; 
 
 if (isset($_GET['url'])) {
@@ -124,6 +131,7 @@ elseif (isset($_GET['url'])) {
     include_once './'.$_GET['url'].'.php';
 }
 elseif (isset($_GET['post_id'])) {
+    
     include_once './new_details.php';
 }
 elseif(isset($_GET['search_game'])){

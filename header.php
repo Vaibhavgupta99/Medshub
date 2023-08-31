@@ -25,9 +25,15 @@
     <!--<link rel="stylesheet" href="./assets/css/bootstrap.min.css">-->
     <!--<link rel="stylesheet" href="./assets/css/all.min.css">-->
     <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/moviertx.css">    
-    <title>M O V I E - R T X</title> 
-    <link rel="shortcut icon" href="./assets/images/movie_light_logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="./assets/css/moviertx.css"> 
+    <title><?php if (isset($_GET['post_id'])) {
+       echo $row['movie_name'];
+    }else {
+      echo "M O V I E - R T X";
+    }  ?></title>
+    <link rel="shortcut icon" href="./assets/uploads/<?php if(isset($_GET['post_id'])){echo $row['movie_poster'];}else {
+      echo "movielogo.png";
+    }  ?>" type="image/x-icon">   
    
 </head>
 <body>
