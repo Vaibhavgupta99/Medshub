@@ -1,3 +1,9 @@
-<h1>Hello New Home</h1>
+<?php
 
-<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis quidem, magnam illo earum blanditiis nulla dolorum voluptatibus laboriosam, at fuga tempora obcaecati? Accusamus quo voluptatibus explicabo temporibus incidunt fugiat quod!</p>
+$conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
+$sql = "SELECT * FROM `movie_detailtb` WHERE `id`='".$_GET['post_id']."'";
+$result = mysqli_query($conn, $sql);
+$row = mysqli_fetch_assoc($result);
+var_dump($row);
+
+?>
