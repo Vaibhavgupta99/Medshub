@@ -385,6 +385,28 @@ a {
         margin-bottom:10px;
     }
 
+
+.new_home .new_cc {
+        text-align: center;
+        width: max-content;
+        display: table-header-group;
+    }
+.new_home .new_cc p {    
+        display: table-header-group;
+    }
+    
+.new_home .img {
+        width: 200px;
+        height: 280px;
+        background-size: contain !important;    
+    }
+    
+.new_home a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
 @media (max-width:640px) {
     
 #fa-user {
@@ -428,6 +450,12 @@ a {
     padding:0 10px;
     transform: translateX(-3px);
 }
+
+.new_home .img {
+    width: 120px;
+    height: 180px;
+    background-size: contain !important;    
+}
    
 }
 
@@ -438,10 +466,4 @@ a {
        width:112px;
        height: 152px;
     }
-}
-
-
-.new_home .bg_w {
-    background: whitesmoke;
-    background: red;
 }

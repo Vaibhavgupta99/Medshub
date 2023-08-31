@@ -67,7 +67,8 @@ if (isset($_GET['url'])) {
         $_SESSION['search_game'] = "search_game";
 }
 include_once './movie_nav.php';
-}else {
+}
+else {
         include_once './movie_nav.php';
     }
 
@@ -121,7 +122,11 @@ if (isset($_SESSION['superadmin'])) {
 }
 elseif (isset($_GET['url'])) {
     include_once './'.$_GET['url'].'.php';
-}elseif(isset($_GET['search_game'])){
+}
+elseif (isset($_GET['post_id'])) {
+    include_once './new_details.php';
+}
+elseif(isset($_GET['search_game'])){
     include_once('./pc_games.php');
 } else {
     // include_once './home.php';
