@@ -9,12 +9,10 @@ $result = mysqli_query($conn, $sql);
 
 <section class="new_home">
     <div class="container">
-        <div class="row"> 
-        
+        <div class="row">         
         <?php
-
         while ($data = mysqli_fetch_assoc($result)) {            
-            echo '<div class="col-4 col-lg-2">
+            echo '<div class="col-4 col-lg-2 col-md-3">
             <a target="_blank" href="?post_id='.$data['id'].'">
             <div class="new_cc">
             <div style="background: url(./assets/uploads/'.$data['movie_poster'].')" class="img"></div>        
@@ -22,11 +20,8 @@ $result = mysqli_query($conn, $sql);
             </div>
             </a>     
         </div>';
-        }
-        
-        ?>
-
-            
+        }        
+        ?>            
         </div>
     </div>
 </section>

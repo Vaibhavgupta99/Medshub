@@ -407,6 +407,15 @@ a {
         justify-content: center;
     }
 
+    @media (min-width:992px),(max-width:1200px) {
+        .new_home .img {
+            width: 160px;
+            height: 220px;
+            background-size: contain !important;    
+        }
+    } 
+  
+
 @media (max-width:640px) {
     
 #fa-user {
@@ -458,6 +467,7 @@ a {
 }
    
 }
+
 
 
 
