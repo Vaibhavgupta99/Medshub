@@ -58,7 +58,7 @@ $conn = mysqli_connect('localhost', 'root', '', 'u577668149_movie_db');
 // mysqli_query($conn, $sql);
 
 if (isset($_GET['post_id'])) {
-    $sql = "SELECT * FROM `movie_detailtb` WHERE `id`='".$_GET['post_id']."'";
+    $sql = "SELECT * FROM `movie_detailtb` LEFT JOIN `movie_linktb` ON `movie_detailtb`.`id`=`movie_linktb`.`id` WHERE `movie_detailtb`.`id`='".$_GET['post_id']."'";
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
 

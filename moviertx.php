@@ -147,19 +147,6 @@ $conn = mysqli_connect('localhost', 'root','', 'u577668149_movie_db');
     </div>
 </section>
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5641387738299963"
-     crossorigin="anonymous"></script>
-<!-- ads2 -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-5641387738299963"
-     data-ad-slot="1803521000"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-
 <section class="page mt-5">
     <?php
 

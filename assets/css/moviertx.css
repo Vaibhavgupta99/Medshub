@@ -407,7 +407,11 @@ a {
         justify-content: center;
     }
 
-    @media (min-width:992px),(max-width:1200px) {
+.new_details {
+    text-align: center;
+}
+
+@media (min-width:992px),(max-width:1200px) {
         .new_home .img {
             width: 160px;
             height: 220px;
