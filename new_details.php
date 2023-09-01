@@ -38,7 +38,6 @@
                     echo $row['movie_link'] ? '<a href="./download.php?id='.$row['id'].'&d_other=1" target="_blank" rel="noopener noreferrer"><div class="form-control mb-2"><i class="fa-solid fa-download"></i> 4k</div></a>':'';
                 }
                 ?>
- 
                           
             </div>
         </div>
