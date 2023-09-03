@@ -13,7 +13,7 @@ $result = mysqli_query($conn, $sql);
         <?php
         while ($data = mysqli_fetch_assoc($result)) {            
             echo '<div class="col-4 col-lg-2 col-md-3">
-            <a target="_blank" href="?post_id='.$data['id'].'">
+            <a target="_blank" href="?post_id='.$data['id'].'&movie_name='.$data['movie_name'].'">
             <div class="new_cc">
             <div style="background: url(./assets/uploads/'.$data['movie_poster'].')" class="img"></div>        
             <p>'.$data['movie_name'].'</p> 

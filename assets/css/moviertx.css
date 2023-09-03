@@ -409,6 +409,31 @@ a {
 
 .new_details {
     text-align: center;
+    letter-spacing: 1px;
+}
+
+.new_details .name {
+    font-size: 24px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.new_details .language {
+    font-weight: lighter;
+}
+
+.new_details .genre {
+    font-weight: 400;  
+    font-style: italic;  
+}
+
+.new_details .cast {
+   font-size: 12px;
+   margin-bottom: 20px;
+}
+
+.new_details .download_btn {
+    letter-spacing: normal;
 }
 
 @media (min-width:992px),(max-width:1200px) {
