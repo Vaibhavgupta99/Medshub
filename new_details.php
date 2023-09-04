@@ -43,6 +43,3 @@
         </div>
     </div>
 </section>
-
-
-<hr><hr><hr>
