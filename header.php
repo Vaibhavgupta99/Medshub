@@ -20,7 +20,9 @@
     }  ?>
     data-vmid="og:title">    
     <meta data-vue-meta="ssr" name="description" content="Direct Download Latest Movies and Web-series, Hollywood, Bollywood, South-India, Marvel, Disney Movies, Animation, Cartoon, PC-Games, Windows-Games & Softwares." data-vmid="description">
-    <meta data-vue-meta="ssr" itemprop="image" content="https://moviertx.com/assets/images/movie_light_logo.png" data-vmid="image">    
+    <meta data-vue-meta="ssr" itemprop="image" content="./assets/uploads/<?php if(isset($_GET['post_id'])){echo $row['movie_poster'];}else {
+      echo "movielogo.png";
+    }  ?>" data-vmid="image">    
     <meta data-vue-meta="ssr" property="og:site_name" content="Moviertx" data-vmid="og:site_name">
     <meta data-vue-meta="ssr" name="domain" content="https://www.moviertx.com" data-vmid="domain">
     <meta data-vue-meta="ssr" itemprop="keywords" content="moviertx, mrtx, latest movie download, web series, films, animation, ott, movie, tv shows, originals, music, movie download" data-vmid="keywords">

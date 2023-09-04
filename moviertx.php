@@ -63,25 +63,29 @@ while ($row = mysqli_fetch_assoc($result)) {
     echo '<div class="col-4 col-lg-2 col-md-3">
     <a target="_blank" href="?post_id='.$row['id'].'&movie_name='.$row['movie_name'].'">
     <div class="new_cc">
-    <div style="background: url(./assets/uploads/'.$row['movie_poster'].')" class="img"></div>        
+    <div style="background: url(./assets/uploads/'.$row['movie_poster'].')" class="img"></div>';
+    
+    if (isset($_SESSION['superadmin']) | isset($_SESSION['admin'])) {
+
+        if($row['movie_link'] == '' && $row['movielink480'] == '' && $row['movielink720'] == '' && $row['movielink1080'] == '' ){
+    $color = 'red';
+    }else{
+    $color = 'yellowgreen';
+    }
+    
+    echo '<a href="?post_id='.$row['id'].'"><i class="fa fa-pen-to-square '.$color.'"></i></a>';
+    
+    if(isset($_SESSION['superadmin'])){
+    echo'<a onclick="return confirm();" href="?post_delete='.$row['id'].'"><i class="fa fa-trash-can"></i></a>';
+    }
+    }
+    echo'       
     <p>'.$row['movie_name'].'</p> 
+    
     </div>
     </a>     
 </div>';
-if (isset($_SESSION['superadmin']) | isset($_SESSION['admin'])) {
 
-    if($row['movie_link'] == '' && $row['movielink480'] == '' && $row['movielink720'] == '' && $row['movielink1080'] == '' ){
-$color = 'red';
-}else{
-$color = 'yellowgreen';
-}
-
-echo '<a href="?post_id='.$row['id'].'"><i class="fa fa-pen-to-square '.$color.'"></i></a>';
-
-if(isset($_SESSION['superadmin'])){
-echo'<a onclick="return confirm();" href="?post_delete='.$row['id'].'"><i class="fa fa-trash-can"></i></a>';
-}
-}
 $a += 1;
 } 
  

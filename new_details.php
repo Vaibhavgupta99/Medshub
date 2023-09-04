@@ -1,6 +1,3 @@
-<?php
-// var_dump($row);
-?>
 <section class="new_details">
     <div class="container">
         <div class="row">
