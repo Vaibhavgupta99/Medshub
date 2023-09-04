@@ -12,7 +12,13 @@
     <meta data-vue-meta="ssr" property="og:url" content="https://moviertx.com//movie_conn.php?search=south-india&amp;page=1" data-vmid="og:url">
     <meta data-vue-meta="ssr" property="og:url" content="https://moviertx.com//movie_conn.php?search=2023&amp;page=1" data-vmid="og:url">    
     <meta data-vue-meta="ssr" charset="utf-8" data-vmid="utf-8">
-    <meta data-vue-meta="ssr" property="og:title" content="Watch &amp; download Hindi movies in 480p, 720p, 1080p, HD and 4k on moviertx.com | Moviertx" data-vmid="og:title">    
+    <meta data-vue-meta="ssr" property="og:title" content=
+    <?php if (isset($_GET['post_id'])) {
+       echo $row['movie_name'];
+    }else {
+      echo "Watch &amp; download Hindi movies in 480p, 720p, 1080p, HD and 4k on moviertx.com | Moviertx";
+    }  ?>
+    data-vmid="og:title">    
     <meta data-vue-meta="ssr" name="description" content="Direct Download Latest Movies and Web-series, Hollywood, Bollywood, South-India, Marvel, Disney Movies, Animation, Cartoon, PC-Games, Windows-Games & Softwares." data-vmid="description">
     <meta data-vue-meta="ssr" itemprop="image" content="https://moviertx.com/assets/images/movie_light_logo.png" data-vmid="image">    
     <meta data-vue-meta="ssr" property="og:site_name" content="Moviertx" data-vmid="og:site_name">
